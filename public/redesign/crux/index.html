@@ -127,20 +127,66 @@ footer .brand-txt small{display:block;margin-top:3px;font-size:9.5px;letter-spac
 .line .btn{grid-column:2;justify-self:start;margin-top:12px;min-height:42px;padding:0 18px;font-size:14px}
 
 /* the features, with the app's screenshots */
-.feature{display:grid;gap:22px;padding-top:48px;padding-bottom:48px;border-top:1px solid var(--line)}
+.feature{display:grid;gap:24px;padding-top:64px;padding-bottom:64px}
 .feature h2{font-size:28px;line-height:1.15;margin:0 0 14px}
 .feature ul{margin:0;padding-left:20px;display:grid;gap:8px;max-width:60ch}
 .feature li::marker{color:var(--a2)}
 /* the screenshot's box shows while it loads, and its alt text stays hidden until then */
 .shot{display:block;width:100%;height:auto;aspect-ratio:16/10;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2);color:transparent;box-shadow:var(--shadow)}
 
-.download{padding-top:48px;padding-bottom:48px;border-top:1px solid var(--line)}
-#setup,#download,#join{scroll-margin-top:96px}
-.download h2{font-size:28px;line-height:1.15;margin:0 0 14px}
-.download p{max-width:60ch}
-.download ul{margin:0 0 20px;padding-left:20px;display:grid;gap:8px;max-width:60ch}
-.download li::marker{color:var(--a2)}
-.download .small{margin-top:14px}
+/* ===== V28 · alternating bands: each section sits on paper or on ink, so it stands apart from the next. In dark
+   mode the ink band is a lifted slate, so nothing turns bright. The tokens are set again inside a band, so buttons,
+   cards, lists and focus rings follow the band they're in. ===== */
+.band{background:var(--bg1);color:var(--text)}
+.ink{--bg1:#0B0F14;--bg2:#151C24;--surface:#161D26;--text:#F1F3F4;--text-2:#AEB8C2;--line:rgba(241,243,244,.14);--line-2:rgba(241,243,244,.3);
+  --a2:#8FA8FF;--focus:#FFFFFF;--shadow:0 12px 32px rgba(0,0,0,.5);background:var(--bg1);color:var(--text);color-scheme:dark}
+:root[data-theme="dark"] .ink{--bg1:#1B232D;--bg2:#232C37;--surface:#232C37;--line:rgba(241,243,244,.16)}
+#setup,#download,#join{scroll-margin-top:112px}
+.eyebrow{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-2)}
+
+/* the download button: Crux yellow, large, with the version and size inside it. The ink border keeps its edge
+   visible on paper; the focus ring sits outside it in the band's own ring colour. */
+.dl{display:inline-flex;align-items:center;gap:16px;min-height:72px;padding:12px 30px 12px 22px;border-radius:18px;background:#F2C200;color:#0B0F14;
+  border:2px solid #0B0F14;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 28px -12px rgba(242,194,0,.6);
+  transition:background-color .15s,transform .15s}
+.dl svg{width:28px;height:28px;flex:none}
+.dl-txt{display:flex;flex-direction:column;gap:4px;text-align:left}
+.dl-txt b{font-size:19px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.dl-txt small{font-size:14px;line-height:1.2;font-weight:600;color:#2B2F33}
+.dl:hover{background:#FFD21A;transform:translateY(-1px)}
+.dl:active{transform:scale(.98)}
+.dl:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.dl-req{margin:12px 0 0;font-size:15px;color:var(--text-2)}
+.dl-req a{color:var(--text);text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.dl{transition:none}.dl:hover,.dl:active{transform:none}}
+@media (max-width:520px){.dl{display:flex;width:100%;gap:12px;padding:12px 16px}.dl-txt b{font-size:18px}}
+
+/* the "new in" pill at the top of the hero */
+.new{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:6px 14px 6px 8px;border-radius:999px;border:1px solid var(--line-2);
+  font-size:14px;font-weight:600;color:var(--text);text-decoration:none}
+.new b{padding:3px 9px;border-radius:999px;background:#F2C200;color:#0B0F14;font-size:12px;letter-spacing:.04em}
+.new:hover{border-color:var(--text-2)}
+
+/* Get Crux: the Windows card, and the setup steps beside it */
+.get-crux{display:grid;gap:40px;padding-top:64px;padding-bottom:72px}
+.dl-card{background:var(--surface);border:1px solid var(--line-2);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
+.dl-card h2{font-size:32px;line-height:1.1;margin:0 0 12px}
+.dl-card ul{margin:0 0 24px;padding-left:20px;display:grid;gap:8px;max-width:60ch}
+.dl-card li::marker{color:var(--a2)}
+.mini{font-size:15px;font-weight:800;margin:22px 0 8px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:24px 0 0;padding:18px 0 0;border-top:1px solid var(--line)}
+.facts div{min-width:0}
+.facts dt{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2)}
+.facts dd{margin:2px 0 0;font-size:16px;font-weight:600}
+.warn{margin-top:24px;padding:18px 20px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.warn .mini{margin-top:0}
+.warn p{font-size:15px}
+.warn ol{list-style:none;margin:12px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.warn ol li{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:15px}
+.warn ol li span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#F2C200;color:#0B0F14;font-size:13px;font-weight:800}
+.warn a,.dl-card a:not(.dl){text-underline-offset:3px}
+.get-crux .setup{padding:0}
+@media (min-width:900px){.get-crux{grid-template-columns:7fr 5fr;align-items:start;gap:56px}.dl-card{padding:36px}}
 .get{background:var(--bg2);padding-top:56px;padding-bottom:56px}
 .get h2{font-size:30px;margin:0 0 10px}
 .cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:20px}
@@ -164,7 +210,8 @@ footer{padding:48px 0 36px;background:var(--surface);border-top:1px solid var(--
 .foot-end{border-top:1px solid var(--line);margin-top:36px;padding-top:20px;font-size:11px;color:var(--text-2)}
 @media (max-width:640px){.hero h1{font-size:44px}}
 @media (min-width:900px){
-  .hero{grid-template-columns:5fr 7fr;align-items:center;gap:48px;padding-top:44px;padding-bottom:72px}
+  .hero{grid-template-columns:5fr 7fr;align-items:start;gap:48px;padding-top:44px;padding-bottom:72px}
+  .hero .film{margin-top:8px}
   .hero h1{font-size:72px}
   .film{max-width:none}
   .film .tall{display:none}
@@ -176,6 +223,7 @@ footer{padding:48px 0 36px;background:var(--surface);border-top:1px solid var(--
 @media (prefers-reduced-motion:no-preference){
   .hero .text>*{animation:rise .5s ease both}
   .hero .text>*:nth-child(2){animation-delay:.05s}.hero .text>*:nth-child(3){animation-delay:.1s}.hero .text>*:nth-child(4){animation-delay:.15s}
+  .hero .text>*:nth-child(n+5){animation-delay:.2s}
   .film{animation:rise .6s .15s ease both}
 }
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
@@ -202,6 +250,12 @@ footer{padding:48px 0 36px;background:var(--surface);border-top:1px solid var(--
 @media (max-width:820px){.hdr .wrap{max-width:calc(100% - 16px);border-radius:24px;padding-left:10px;padding-right:10px}}
 @media (hover:none){.hdr.is-scrolled .wrap:hover{background-color:var(--g-bg)}}
 @media (prefers-reduced-motion:reduce){.hdr .wrap{transition:none}}
+/* over an ink band the header turns ink too, so its labels stay readable on the dark sections (light mode only:
+   in dark mode it is dark already) */
+:root:not([data-theme="dark"]) .hdr.on-ink{--h-bg:#0B0F14;--h-fg:#F1F3F4;--h-mute:#B4BDC6;--h-line:rgba(241,243,244,.16);--h-track:rgba(255,255,255,.08);
+  --g-bg:rgba(11,15,20,.42);--g-solid:rgba(21,28,36,.94);--g-bd:rgba(255,255,255,.14);--g-rim:rgba(255,255,255,.2);--g-low:rgba(255,255,255,.05);
+  --g-track:rgba(255,255,255,.08);--g-halo:rgba(0,0,0,.6)}
+:root:not([data-theme="dark"]) .hdr.on-ink :focus-visible{outline-color:#FFFFFF}
 
 @supports (animation-timeline:view()){
 @media (prefers-reduced-motion:no-preference){
@@ -212,7 +266,7 @@ footer{padding:48px 0 36px;background:var(--surface);border-top:1px solid var(--
   @keyframes esh-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
   /* headings, cards, rows and steps rise a little and fade in as they arrive */
-  .sec-head,.setup>h2,.feature .text,.download .text,.card,.metric,.step,.plan-m,.cta,.line li,body>.wrap>h2,main>.wrap>h2{
+  .sec-head,.setup>h2,.feature .text,.dl-card,.card,.metric,.step,.plan-m,.cta,.line li,body>.wrap>h2,main>.wrap>h2{
     animation:esh-rise linear both;animation-timeline:view();animation-range:entry 5% cover 22%}
   .card:nth-child(2),.metric:nth-child(2),.step:nth-child(2){animation-range:entry 12% cover 28%}
   .card:nth-child(3),.metric:nth-child(3),.step:nth-child(3){animation-range:entry 19% cover 34%}
@@ -246,14 +300,21 @@ footer{padding:48px 0 36px;background:var(--surface);border-top:1px solid var(--
     </div>
   </div>
 </header>
-<div class="top">
-  <section class="hero wrap">
+<div class="top ink" data-tone="ink">
+  <section class="hero wrap" aria-labelledby="hero-title">
     <div class="text">
-      <h1>Crux</h1>
-      <p class="lead">Crux is a study app for university students. It takes the past papers and books for your units and turns them into practice questions. When you get one wrong, it helps you find the step where your working went off.</p>
+      <a class="new" href="#download"><b>NEW</b>0.9.0: figures Crux draws and checks</a>
+      <h1 id="hero-title">Crux</h1>
+      <p class="lead">A study app for university students. Crux turns the past papers and books for your units into practice questions. When you get one wrong, it helps you find the step where your working went off.</p>
+      <div>
+        <a class="dl" href="https://github.com/kkkkenya/crux-desktop/releases/latest/download/Crux-Setup.exe" aria-describedby="dl-req-hero">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          <span class="dl-txt"><b>Download Crux for Windows</b> <small>Version <span data-crux="version">0.9.0</span> · <span data-crux="size">205 MB</span></small></span>
+        </a>
+        <p class="dl-req" id="dl-req-hero">Windows 10 or 11, 64-bit. On a phone? <a href="https://crux.engineeringhub.site/auth/login">Use Crux in your browser</a>.</p>
+      </div>
       <div class="actions">
-        <a class="btn primary" href="#setup">Get started</a>
-        <a class="btn" href="https://crux.engineeringhub.site/auth/login">Sign in</a>
+        <a class="btn" href="#setup">How to set up</a>
         <a class="btn" href="#plans">See plans</a>
       </div>
       <p class="note">Crux comes with Engineering Study Hub membership, including the 7-day free trial you get when you join. The Hub's library covers KU engineering units today. On any other course, you add your own units and paste in your papers.</p>
@@ -281,35 +342,55 @@ footer{padding:48px 0 36px;background:var(--surface);border-top:1px solid var(--
 </div>
 
 <main>
-  <section class="setup wrap" id="setup">
-    <h2>Setting up Crux</h2>
-    <p class="muted">You only do this once.</p>
-    <ol class="line">
-      <li><span class="n">1</span><h3>Make a Discord account</h3><p>Skip this if you have one.</p><a class="btn" href="https://discord.com/register">Sign up on Discord</a></li>
-      <li><span class="n">2</span><h3>Join the Hub's server</h3><p>Your 7-day free trial starts here.</p><a class="btn" href="https://discord.gg/7yUz2rXumm">Join the server</a></li>
-      <li><span class="n">3</span><h3>Come back here and sign in</h3><p>Press Authorize when Discord asks.</p><a class="btn primary" href="https://crux.engineeringhub.site/auth/login">Sign in with Discord</a></li>
-      <li><span class="n">4</span><h3>Pick your course and units</h3><p>Crux asks for these the first time you open it. On a phone, it also offers to go on your home screen so it opens like an app.</p></li>
-    </ol>
-  </section>
+  <section class="band" aria-label="Get Crux">
+    <div class="wrap get-crux">
+      <div class="dl-card" id="download">
+        <p class="eyebrow">Desktop app</p>
+        <h2>Crux for Windows</h2>
+        <p>The desktop app teaches a unit one step at a time, from your own notes and the Hub's past papers. It runs best on a laptop or desktop computer.</p>
+        <h3 class="mini">New in 0.9.0</h3>
+        <ul>
+          <li>Mechanics figures that Crux draws and then checks: free body diagrams, and beams with their shear force and bending moment diagrams. It also draws pulleys and shafts in torsion, and finds where a part breaks.</li>
+          <li>Code the tutor runs against test cases before it shows it to you.</li>
+          <li>Hub files that open more reliably.</li>
+        </ul>
+        <a class="dl" href="https://github.com/kkkkenya/crux-desktop/releases/latest/download/Crux-Setup.exe" aria-describedby="dl-facts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          <span class="dl-txt"><b>Download Crux for Windows</b> <small>Version <span data-crux="version">0.9.0</span> · <span data-crux="size">205 MB</span></small></span>
+        </a>
+        <dl class="facts" id="dl-facts">
+          <div><dt>Version</dt><dd data-crux="version">0.9.0</dd></div>
+          <div><dt>Released</dt><dd data-crux="date">29 Nov 2026</dd></div>
+          <div><dt>Size</dt><dd data-crux="size">205 MB</dd></div>
+          <div><dt>Needs</dt><dd>Windows 10 or 11, 64-bit</dd></div>
+        </dl>
+        <div class="warn">
+          <h3 class="mini">If Windows warns you</h3>
+          <p>The installer isn't signed yet, so Windows SmartScreen may say it protected your PC. To install anyway:</p>
+          <ol>
+            <li><span aria-hidden="true">1</span>Choose <b>More info</b></li>
+            <li><span aria-hidden="true">2</span>Choose <b>Run anyway</b></li>
+          </ol>
+          <p class="muted small">The source code is public <a href="https://github.com/kkkkenya/crux-desktop">on GitHub</a>. Once it's installed, Crux tells you when a new version is out.</p>
+        </div>
+        <p class="muted small">On a phone, keep using Crux <a href="https://crux.engineeringhub.site/auth/login">in your browser</a>.</p>
+      </div>
 
-  <section class="download wrap" id="download">
-    <div class="text">
-      <h2>Crux for Windows</h2>
-      <p>The desktop app teaches a unit one step at a time, from your own notes and the Hub's past papers. It runs best on a laptop or desktop computer.</p>
-      <ul>
-        <li>Windows 10 or 11, 64-bit. About 160 MB.</li>
-        <li>Sign in with the same Discord account as here.</li>
-        <li>On a phone, keep using Crux in your browser.</li>
-      </ul>
-      <a class="btn primary" href="https://github.com/kkkkenya/crux-desktop/releases/latest/download/Crux-Setup.exe">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-        Download for Windows
-      </a>
-      <p class="muted small">If Windows says it protected your PC, choose <b>More info</b>, then <b>Run anyway</b>. The app tells you when a new version is out.</p>
+      <div class="setup" id="setup">
+        <h2>Setting up Crux</h2>
+        <p class="muted">You only do this once.</p>
+        <ol class="line">
+          <li><span class="n">1</span><h3>Make a Discord account</h3><p>Skip this if you have one.</p><a class="btn" href="https://discord.com/register">Sign up on Discord</a></li>
+          <li><span class="n">2</span><h3>Join the Hub's server</h3><p>Your 7-day free trial starts here.</p><a class="btn" href="https://discord.gg/7yUz2rXumm">Join the server</a></li>
+          <li><span class="n">3</span><h3>Sign in with Discord</h3><p>In the app, or here in your browser. Press Authorize when Discord asks.</p><a class="btn" href="https://crux.engineeringhub.site/auth/login">Sign in on the web</a></li>
+          <li><span class="n">4</span><h3>Pick your course and units</h3><p>Crux asks for these the first time you open it. On a phone, it also offers to go on your home screen so it opens like an app.</p></li>
+        </ol>
+      </div>
     </div>
   </section>
 
-  <section class="feature wrap">
+  <section class="ink" data-tone="ink">
+  <div class="feature wrap">
     <div class="text">
       <h2>Practice questions from your papers and books</h2>
       <ul>
@@ -322,9 +403,11 @@ footer{padding:48px 0 36px;background:var(--surface);border-top:1px solid var(--
       <source class="dark-shot" media="(prefers-color-scheme: dark)" srcset="question-laptop-dark-960.webp 960w, question-laptop-dark-1440.webp 1440w" sizes="(min-width: 900px) 620px, 100vw">
       <img class="shot" src="question-laptop-light-960.webp" srcset="question-laptop-light-960.webp 960w, question-laptop-light-1440.webp 1440w" sizes="(min-width: 900px) 620px, 100vw" width="1440" height="900" alt="A practice question from Fundamentals of Strength of Materials, Example 1.1, with Open in book at page 22" loading="lazy">
     </picture>
+  </div>
   </section>
 
-  <section class="feature flip wrap">
+  <section class="band">
+  <div class="feature flip wrap">
     <div class="text">
       <h2>Worked solutions</h2>
       <ul>
@@ -337,9 +420,11 @@ footer{padding:48px 0 36px;background:var(--surface);border-top:1px solid var(--
       <source class="dark-shot" media="(prefers-color-scheme: dark)" srcset="solution-laptop-dark-960.webp 960w, solution-laptop-dark-1440.webp 1440w" sizes="(min-width: 900px) 620px, 100vw">
       <img class="shot" src="solution-laptop-light-960.webp" srcset="solution-laptop-light-960.webp 960w, solution-laptop-light-1440.webp 1440w" sizes="(min-width: 900px) 620px, 100vw" width="1440" height="900" alt="A worked solution with a free body diagram of a simply supported beam: a 5 kN load and the two reactions" loading="lazy">
     </picture>
+  </div>
   </section>
 
-  <section class="feature wrap">
+  <section class="ink" data-tone="ink">
+  <div class="feature wrap">
     <div class="text">
       <h2>A study guide for each topic</h2>
       <ul>
@@ -352,9 +437,11 @@ footer{padding:48px 0 36px;background:var(--surface);border-top:1px solid var(--
       <source class="dark-shot" media="(prefers-color-scheme: dark)" srcset="guide-laptop-dark-960.webp 960w, guide-laptop-dark-1440.webp 1440w" sizes="(min-width: 900px) 620px, 100vw">
       <img class="shot" src="guide-laptop-light-960.webp" srcset="guide-laptop-light-960.webp 960w, guide-laptop-light-1440.webp 1440w" sizes="(min-width: 900px) 620px, 100vw" width="1440" height="900" alt="The study guide for Stress and Strain: what you should be able to do, the formulas, and the sections to read in Gere" loading="lazy">
     </picture>
+  </div>
   </section>
 
-  <section class="feature flip wrap">
+  <section class="band">
+  <div class="feature flip wrap">
     <div class="text">
       <h2>Notes and a focus timer</h2>
       <ul>
@@ -367,9 +454,10 @@ footer{padding:48px 0 36px;background:var(--surface);border-top:1px solid var(--
       <source class="dark-shot" media="(prefers-color-scheme: dark)" srcset="focus-laptop-dark-960.webp 960w, focus-laptop-dark-1440.webp 1440w" sizes="(min-width: 900px) 620px, 100vw">
       <img class="shot" src="focus-laptop-light-960.webp" srcset="focus-laptop-light-960.webp 960w, focus-laptop-light-1440.webp 1440w" sizes="(min-width: 900px) 620px, 100vw" width="1440" height="900" alt="The focus timer with the notes bar beside it" loading="lazy">
     </picture>
+  </div>
   </section>
 
-  <section class="sky" id="plans" aria-labelledby="plans-title" style="--f-display:var(--font);--f-mono:var(--font)">
+  <section class="sky" id="plans" data-tone="ink" aria-labelledby="plans-title" style="--f-display:var(--font);--f-mono:var(--font)">
     <div class="sky-stage">
       <div class="sky-rig">
       <div class="sky-cam">
@@ -450,7 +538,7 @@ footer{padding:48px 0 36px;background:var(--surface);border-top:1px solid var(--
       </nav>
     </div>
   </section>
-  <section class="get" id="join">
+  <section class="get band" id="join">
     <div class="wrap">
       <p class="muted small">An AI action is one thing Crux does with AI: a worked solution, an explanation, an answer to a follow-up. Upgrades last until your current semester ends.</p>
       <p class="muted small">Add 10 files the Hub doesn't have in a semester and you get Mimosa free until it ends.</p>
@@ -465,7 +553,7 @@ footer{padding:48px 0 36px;background:var(--surface);border-top:1px solid var(--
     </div>
   </section>
 </main>
-<footer>
+<footer class="ink" data-tone="ink">
   <div class="wrap">
     <div class="foot">
       <div>
@@ -497,8 +585,36 @@ footer{padding:48px 0 36px;background:var(--surface);border-top:1px solid var(--
       try { localStorage.setItem('esh-theme', t); } catch (e) {}
       sync();
     });
-    var s = function () { h.classList.toggle('is-scrolled', scrollY > 6); };
-    addEventListener('scroll', s, { passive: true }); s(); sync();
+    // the header takes the tone of the band just below it
+    var inks = [].slice.call(document.querySelectorAll('[data-tone="ink"]')), queued = false;
+    var tone = function () {
+      queued = false;
+      var y = h.getBoundingClientRect().bottom + 1;
+      h.classList.toggle('on-ink', inks.some(function (el) { var r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; }));
+    };
+    var s = function () {
+      h.classList.toggle('is-scrolled', scrollY > 6);
+      if (!queued) { queued = true; requestAnimationFrame(tone); }
+    };
+    addEventListener('scroll', s, { passive: true }); addEventListener('resize', s); s(); sync();
+  })();
+  // the version, size and date come from the app's own update file, so they stay right after each release;
+  // the numbers in the page are the fallback
+  (function () {
+    if (!window.fetch) return;
+    fetch('https://crux.engineeringhub.site/desktop/latest.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var inst = j && j.installer;
+        if (!inst || !/^\d+\.\d+\.\d+$/.test(inst.version)) return;
+        var set = function (k, v) { document.querySelectorAll('[data-crux="' + k + '"]').forEach(function (el) { el.textContent = v; }); };
+        set('version', inst.version);
+        if (inst.size > 0) set('size', Math.round(inst.size / 1048576) + ' MB');
+        if (/^\d{4}-\d{2}-\d{2}$/.test(j.released || '')) {
+          set('date', new Date(j.released + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Africa/Nairobi' }));
+        }
+      })
+      .catch(function () {});
   })();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
