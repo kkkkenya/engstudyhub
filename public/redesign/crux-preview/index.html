@@ -71,7 +71,6 @@
   .caps{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));height:56px;pointer-events:none}
   .cap{position:absolute;left:22px;right:22px;bottom:0;text-align:center;opacity:0}
   .cap b{display:block;font-size:18px;letter-spacing:-.01em}
-  .cap b i{font-style:normal;color:#F2C200;font-variant-numeric:tabular-nums}
   .cap span{color:#9AA4AE;font-size:13.5px}
   .cue{position:absolute;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:12px;color:#9AA4AE;
     display:flex;flex-direction:column;align-items:center;gap:6px;z-index:40;pointer-events:none;text-align:center}
@@ -80,30 +79,38 @@
   @keyframes cue{0%{transform:translateY(0);opacity:1}80%{transform:translateY(10px);opacity:0}100%{opacity:0}}
 
 
-  /* Beat 3: pull back to every unit on the site, one row per year */
-  .shelf{position:absolute;left:0;right:0;top:calc(max(19%,84px) - 4px);bottom:calc(84px + env(safe-area-inset-bottom));z-index:15;
-    display:flex;flex-direction:column;justify-content:space-evenly;opacity:0;visibility:hidden;pointer-events:none;transform-origin:50% 40%;
-    mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-  .srow{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-  .srow .yl{margin-left:max(9%,22px);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9AA4AE;white-space:nowrap}
-  .track{display:flex;will-change:transform}
-  .belt{display:flex;flex:none;animation:belt var(--d,90s) linear infinite}
-  .srow:nth-child(even) .belt{animation-direction:reverse}
-  @keyframes belt{to{transform:translateX(-50%)}}
-  .uf{--fh:58px;flex:none;width:calc(var(--fh) * 1.55);height:var(--fh);margin-right:9px;position:relative;border-radius:3px 8px 8px 8px;
-    background:var(--c);padding:calc(var(--fh) * .24) 7px 5px;color:#0B0F14;font-size:9.5px;font-weight:700;line-height:1.15;overflow:visible}
-  .uf::before{content:"";position:absolute;left:0;top:-6px;width:42%;height:8px;border-radius:4px 4px 0 0;background:var(--c)}
-  .uf span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .uf.seen{box-shadow:0 0 0 2px #fff,0 0 18px rgba(255,255,255,.45)}
-  .shelf{--fh:58px}
-  @media (min-width:700px){.shelf,.uf{--fh:74px}.uf{font-size:11px;padding-left:9px}.srow .yl{font-size:12px}}
-  @media (max-height:700px){.shelf,.uf{--fh:46px}.uf{font-size:8.5px;padding-top:9px}}
-  @media (prefers-reduced-motion:reduce){.belt{animation:none}}
   .after{max-width:480px;margin:0 auto;padding:60px 22px 40px;text-align:center}
   .after h2{font-family:var(--display);font-size:38px;letter-spacing:-.02em}
   .after p{color:#C3CBD2;margin-top:10px}
   .after .ctas{display:grid;gap:10px;margin-top:22px}
   .pnote{color:#7D8792;font-size:13px;text-align:center;padding:0 22px 40px}
+
+
+  /* Shelf: a looping row of unit books that rise toward the pointer or finger */
+  .books{padding:72px 0 24px;overflow:hidden;position:relative}
+  .books .head{max-width:540px;margin:0 auto;padding:0 22px;text-align:center}
+  .books .eyebrow{color:#C9A64A}
+  .books h2{font-family:var(--display);font-size:34px;line-height:1.05;letter-spacing:-.02em;margin-top:8px}
+  .books .head p{color:#C3CBD2;margin-top:10px}
+  .books .head a{color:#E7D9AE;text-decoration:underline;text-underline-offset:4px}
+  .bwrap{position:relative;overflow:hidden;height:calc(var(--bw) * 1.5 + 120px);margin-top:18px;perspective:1100px;perspective-origin:50% 0%;touch-action:pan-y;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .books{--bw:74px;--bg:9px}
+  @media (min-width:700px){.books{--bw:104px;--bg:12px}.books h2{font-size:44px}}
+  .tilt{position:absolute;left:0;right:0;bottom:46px;transform:rotateX(14deg) rotateY(-16deg);transform-style:preserve-3d}
+  .brow{display:flex;align-items:flex-end;gap:var(--bg);width:max-content;transform-style:preserve-3d;will-change:transform}
+  .bk{flex:none;width:var(--bw);height:calc(var(--bw) * 1.5);transform-style:preserve-3d}
+  .bi{position:relative;width:100%;height:100%;transform-style:preserve-3d;will-change:transform}
+  .bi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--bw) * .16);background:var(--s);transform-origin:0 50%;transform:rotateY(90deg)}
+  .cv3{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--c);color:var(--f);border-radius:2px 4px 4px 2px;
+    padding:calc(var(--bw) * .1) calc(var(--bw) * .09);overflow:hidden;box-shadow:inset calc(var(--bw) * .05) 0 0 rgba(0,0,0,.16),inset 0 0 0 1px rgba(255,255,255,.06)}
+  .cv3::after{content:"";position:absolute;inset:0;background:var(--m);opacity:.18;pointer-events:none}
+  .cv3 b{position:relative;font-size:calc(var(--bw) * .135 * var(--k,1));font-weight:800;line-height:1.08;letter-spacing:-.01em;overflow-wrap:anywhere;hyphens:auto;
+    display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .cv3 small{position:relative;margin-top:auto;display:flex;justify-content:space-between;font-size:calc(var(--bw) * .085);font-weight:700;opacity:.72;letter-spacing:.04em}
+  .ledge{position:absolute;left:-5%;right:-5%;bottom:40px;height:3px;background:linear-gradient(90deg,transparent,#8A7434 20%,#C9A64A 50%,#8A7434 80%,transparent);
+    box-shadow:0 10px 34px rgba(201,166,74,.16)}
+  .bhint{text-align:center;color:#7D8792;font-size:12.5px;margin-top:2px}
 
   /* Swipe tour: real Crux screens, one unit each */
   .tour{padding:64px 0 10px;overflow:hidden}
@@ -234,10 +241,19 @@
   <div class="word" id="word" aria-hidden="true"><span class="base">CRUX</span><span class="fill">CRUX</span></div>
   <div id="labels" aria-hidden="true"></div>
   <div id="items" aria-hidden="true"></div>
-  <div class="shelf" id="shelf" aria-hidden="true"></div>
 
   <div class="cue" id="cue"><i></i><span>Scroll<br><span id="cueHint" style="opacity:.7"></span></span></div>
   <div class="caps" id="caps"></div>
+</section>
+
+<section class="books" id="books" aria-labelledby="booksH">
+  <div class="head">
+    <span class="eyebrow">The library</span>
+    <h2 id="booksH">Your unit is most likely here</h2>
+    <p>201 units, first year to fifth, each with its past papers, CATs and notes. <a href="/units/">See every unit</a></p>
+  </div>
+  <div class="bwrap" id="bwrap" aria-hidden="true"><div class="ledge"></div><div class="tilt"><div class="brow" id="brow"></div></div></div>
+  <p class="bhint" id="bhint">Move across the shelf</p>
 </section>
 
 <section class="tour" id="tour" aria-labelledby="tourH">
@@ -505,26 +521,10 @@
   const CAPS = [
     ['Your files are everywhere.', 'Papers, books and notes for every unit, all mixed up.'],
     ['Crux sorts them by unit.', 'First year and second year, each unit in its own folder.'],
-    ['<i id="unitN">6</i> units, first year to fifth.', 'Mechanical, electrical, civil, aerospace, biosystems and biomedical, plus the common units.'],
   ];
   const capBox = document.getElementById('caps');
   const caps = CAPS.map(([b, s]) => { const d = document.createElement('div'); d.className = 'cap'; d.innerHTML = (b ? `<b>${b}</b>` : '') + `<span${b ? '' : ' style="font-size:14.5px;color:#C3CBD2"'}>${s}</span>`; capBox.appendChild(d); return d; });
 
-  /* ---------- beat 3: the whole collection ---------- */
-  // Every named unit page on engineeringhub.site/units (201 pages; 7 have no name yet and repeats within a year
-  // show once). Colour = programme. The six units from the folders above are outlined.
-  const SHELF = {"1":[["Chemistry I","ECU"],["Physics I","ECU"],["Chemistry II","ECU"],["Physics II","ECU"],["Analytical Geometry","ECU"],["Algebra","ECU"],["Vectors","ECU"],["Calculus I","ECU"],["Fundamentals of Computing","ECU"],["Material Science","ECV"],["Engineering Drawing I","EEE"],["Drawing I","EMM"],["Drawing II","EMM"],["Intro to Material Science","EMM"],["Engineering Materials","EMM"],["Workshop Practice I","EMM"],["Computer Programming I","EMM"],["Communication Skills","UCU"],["Creativity & Innovation","UCU"]],"2":[["Engineering Mechanics I","EAR"],["Aerospace Engineering Drawing and Design CAD","EAR"],["Fluid Mechanics I","EAR"],["Solid & Structural Mechanics","EAR"],["Computer Programming I","EBE"],["Computer Aided Engineering Drawing","EBE"],["Engineering Thermodynamics I","EBE"],["Electrical Engineering I","EBE"],["Workshop Process and Practice I","EBE"],["Biomaterials","EBM"],["Calculus II","ECU"],["Statistics & Probability","ECU"],["Engineering Maths VII (ODE)","ECU"],["Engineering Maths VIII (Transforms)","ECU"],["Engineering Drawing II","ECV"],["Surveying I","ECV"],["Strength of Materials I","ECV"],["Theory of Structures I","ECV"],["Civil Engineering Materials I","ECV"],["Introduction to Material Science","EEE"],["Thermodynamics","EEE"],["Computer Programming II","EEE"],["Circuit Theory I","EEE"],["Physical Electronics","EEE"],["Mechanics of Machines","EEE"],["Computer Aided Drawing","EMM"],["Thermodynamics I","EMM"],["Fluid Mechanics","EMM"],["Fluid Mechanics II","EMM"],["Engineering Mechanics","EMM"],["Mechanics II (Kinetics)","EMM"],["Workshop Processes & Practices","EMM"],["Electrical Engineering II","EMM"],["Workshop III","EMM"],["Principles of Engineering Design","EMM"],["Engineering Materials I","EMM"],["Thermodynamics II","EMM"]],"3":[["Aircraft Structures I","EAR"],["Measurement and Instrumentation Systems","EAR"],["Aerodynamics I","EAR"],["Mechanics of Machines","EAR"],["Aerodynamics II","EAR"],["Flight Mechanics","EAR"],["Aerospace Structures II","EAR"],["Digital Electronics","EAR"],["Soil Mechanics","EBE"],["Engineering Design I","EBE"],["Engineering Hydrology","EBE"],["Principles of Crop Production","EBE"],["Mechanics of Machines II","EBE"],["Engineering Thermodynamics III","EBE"],["Solid and Structural Mechanics I","EBE"],["Foundations of Human Biology","EBM"],["Properties of Biomaterials","EBM"],["Basics of Medical Biochemistry","EBM"],["Engineering Maths IX","ECU"],["Mathematics X","ECU"],["Entrepreneurship","ECU"],["Engineering Geology","ECV"],["Soil Mechanics I","ECV"],["Hydraulics I","ECV"],["Public Health Engineering I","ECV"],["Surveying III","ECV"],["Theory of Structures III","ECV"],["Transportation Planning & Development","ECV"],["Electrical Machines II","EEE"],["Electromagnetic Fields","EEE"],["Electrical Engineering Materials","EEE"],["Digital Electronics I","EEE"],["Analogue Electronics I","EEE"],["Control Systems I","EEE"],["Engineering Electronics","EMM"],["Kinematic Pairs, Chains & Mechanisms","EMM"],["Strength of Materials","EMM"],["Metrology","EMM"],["Computer Programming II","EMM"],["Fluid Mechanics III","EMM"],["Measurement & Instrumentation","EMM"],["Manufacturing Work Study","EMM"],["Machine Design","EMM"],["Numerical Analysis I","SMA"]],"4":[["Propulsion","EAR"],["Orbit and Space Mechanics","EAR"],["Control Systems II","EAR"],["Avionics","EAR"],["Aircraft Structure and Design I","EAR"],["Telecommunications","EAR"],["Modeling and Simulation","EAR"],["Gas Dynamics and Propulsion","EAR"],["Computational Fluid Dynamics","EAR"],["Aircraft Structure and Design II","EAR"],["Aerospace Vibration and Control","EAR"],["Vehicle System Design","EAR"],["Guidance and Navigation Systems","EAR"],["Aerospace Engineering Project I","EAR"],["Irrigation and Drainage","EBE"],["Agricultural Process Engineering I","EBE"],["Refrigeration and Air Conditioning","EBE"],["Farm Power and Machinery I","EBE"],["Water Resources Engineering","EBE"],["Agricultural Animal Production and Husbandry","EBE"],["Medical Physiology for Biomedical Engineers I","EBM"],["Research Methodology","ECU"],["Project Management","ECU"],["Traffic Engineering I","ECV"],["Highway Engineering I","ECV"],["Irrigation Engineering I","ECV"],["Foundation Engineering I","ECV"],["Structural Design I (Studio)","ECV"],["Theory of Structures V","ECV"],["Communication Systems I","EEE"],["Complex Analysis for Engineers","EEE"],["Analogue Electronics III","EEE"],["Power Systems II","EEE"],["Power Electronics","EEE"],["Microprocessor Systems and Applications","EEE"],["Signals and Systems","EEE"],["Fluid Mechanics IV","EMM"],["Mechanics of Machines III","EMM"],["Solid & Structural Mechanics III","EMM"],["Heat Transfer","EMM"],["Refrigeration & Air Conditioning","EMM"],["Manufacturing Processes I","EMM"],["Manufacturing Processes II","EMM"],["Operations Research","EMM"],["Industrial Ergonomics","EMM"],["Control Engineering I","EMM"],["Mechanical Vibrations","EMM"]],"5":[["Aircraft & Spacecraft Flight Dynamics","EAR"],["CAD & CAM","EAR"],["Radar & Satellite Systems","EAR"],["Rotary Wing Aircraft Aeromechanics","EAR"],["Aircraft Vibration & Aero Elasticity","EAR"],["Spacecraft Design","EAR"],["Aerospace Materials & Manufacturing","EAR"],["Aircraft System Design","EAR"],["Aircraft Manufacturing Technology","EAR"],["Aerospace Law, Safety & Management","EAR"],["Aircraft & Space Maintenance","EAR"],["Land Use Planning and Photogrammetry","EBE"],["Engineering Design Project I","EBE"],["Environmental Impact Assessment","EBE"],["Quality Control Methods","EBE"],["Instrumentation and Control","EBE"],["Safety Engineering","EBE"],["Renewable Energy","EBE"],["Biomedical Instrumentation II","EBM"],["Introduction to Bioinformatics","EBM"],["Digital Imaging Processing","EBM"],["Biosensors","EBM"],["Medical Physiology and Anatomy for Biomedical Engineers II","EBM"],["Biomechanics II","EBM"],["Engineering Practice & Ethics","ECU"],["Civil Engineering Project I","ECV"],["Structural Design III (Studio)","ECV"],["Water Resources Engineering I","ECV"],["Highway Materials","ECV"],["Construction Management","ECV"],["Environmental Engineering","ECV"],["Public Health Engineering III","ECV"],["Renewable Energy Technology","EEE"],["Power Systems Analysis","EEE"],["Power Transmission and Distribution","EEE"],["Energy Management and Environmental Protection","EEE"],["Mobile and Wireless Communication","EEE"],["Utilization of Electrical Energy","EEE"],["Teletraffic Engineering","EEE"],["Satellite Communication","EEE"],["Radio Communication Engineering","EEE"],["Programmable Logic Controllers","EEE"],["Systems & Reliability Engineering","EMM"],["Metal Forming Processes","EMM"]]};
-  const PROG = { EMM: '#3FBF98', EEE: '#F0A04B', ECV: '#A895E0', EAR: '#5BAEE8', EBE: '#8CC657', EBM: '#E56FA5', ECU: '#F2C200', UCU: '#F2C200', SMA: '#F2C200' };
-  const SEEN = ['Calculus I', 'Physics I', 'Engineering Drawing I', 'Strength of Materials I', 'Circuit Theory I', 'Fluid Mechanics'];
-  const shelfEl = document.getElementById('shelf');
-  const YEARN = ['First year', 'Second year', 'Third year', 'Fourth year', 'Fifth year'];
-  const tracks = [1, 2, 3, 4, 5].map(y => {
-    const row = document.createElement('div'); row.className = 'srow';
-    const one = SHELF[y].map(([n, pg]) => `<div class="uf${y <= 2 && SEEN.includes(n) ? ' seen' : ''}" style="--c:${PROG[pg]}"><span>${n.replace(/&/g, '&amp;')}</span></div>`).join('');
-    row.innerHTML = `<span class="yl">${YEARN[y - 1]}</span><div class="track"><div class="belt" style="--d:${50 + SHELF[y].length * 1.6}s">${one}${one}</div></div>`;
-    shelfEl.appendChild(row);
-    return row.querySelector('.track');
-  });
   /* ---------- timeline ---------- */
   gsap.set('#word', { xPercent: -50, yPercent: -50 });
   gsap.set(yrs, { xPercent: -50, yPercent: -50 });
@@ -542,21 +542,12 @@
   swap(caps, 0, 1, .5);
   tl.to({}, { duration: .5 }, 1.3);   // let the sorted shelves sit (and fan under the pointer)
 
-  // 3: pull back. The six folders shrink into the distance and the rows of every unit slide in around them.
-  const unitN = document.getElementById('unitN'), cnt = { v: 6 };
-  tl.to(['#items', '#labels'], { scale: .3, autoAlpha: 0, y: () => L.H * .04, transformOrigin: '50% 45%', duration: .55, ease: 'power2.in' }, 1.85)
-    .fromTo(shelfEl, { autoAlpha: 0, scale: 1.8 }, { autoAlpha: 1, scale: 1, duration: .7, ease: 'power3.out' }, 2.05)
-    .fromTo(tracks, { xPercent: i => i % 2 ? -14 : 0 }, { xPercent: i => i % 2 ? 0 : -14, duration: 1.5, ease: 'none' }, 2.05)
-    .to(cnt, { v: 201, duration: .8, ease: 'power2.out', onUpdate: () => { unitN.textContent = Math.round(cnt.v); } }, 2.3);
-  swap(caps, 1, 2, 2.15);
-  tl.to({}, { duration: .4 }, 3.15);
-
   const prog = document.getElementById('prog');
   if (reduce) {
     tl.progress(1).pause(); P.intro = 1;
   } else {
     ScrollTrigger.create({
-      animation: tl, trigger: stage, start: 'top 58px', end: '+=420%', pin: true, scrub: .8, invalidateOnRefresh: true,
+      animation: tl, trigger: stage, start: 'top 58px', end: '+=260%', pin: true, scrub: .8, invalidateOnRefresh: true,
       onUpdate: self => gsap.set(prog, { scaleX: self.progress }),
     });
     gsap.to(P, { intro: 1, duration: 1.2, ease: 'power2.out', delay: .1 });
@@ -782,6 +773,71 @@
   })();
 
   window.__crux = { tl, P, L, ptr, spread };
+})();
+</script>
+
+<script>
+/* Shelf: 90 real unit pages from engineeringhub.site/units, sampled across all five years, looping. */
+(() => {
+  const BOOKS = [["Chemistry I","ECU 100",1],["Physics I","ECU 101",1],["Chemistry II","ECU 102",1],["Physics II","ECU 103",1],["Analytical Geometry","ECU 104",1],["Algebra","ECU 105",1],["Vectors","ECU 106",1],["Calculus I","ECU 107",1],["Fundamentals of Computing","ECU 109",1],["Material Science","ECV 101",1],["Engineering Drawing I","EEE 100",1],["Drawing I","EMM 100",1],["Drawing II","EMM 101",1],["Intro to Material Science","EMM 102",1],["Engineering Materials","EMM 107",1],["Workshop Practice I","EMM 108",1],["Computer Programming I","EMM 109",1],["Communication Skills","UCU 100",1],["Engineering Mechanics I","EAR 200",2],["Fluid Mechanics I","EAR 202",2],["Computer Programming I","EBE 200",2],["Engineering Thermodynamics I","EBE 203",2],["Biomaterials","EBM 200",2],["Statistics & Probability","ECU 201",2],["Engineering Maths VIII (Transforms)","ECU 203",2],["Surveying I","ECV 201",2],["Strength of Materials I","ECV 203",2],["Introduction to Material Science","EEE 200",2],["Computer Programming II","EEE 202",2],["Circuit Theory I","EEE 203",2],["Mechanics of Machines","EEE 212",2],["Thermodynamics I","EMM 203",2],["Fluid Mechanics","EMM 204",2],["Mechanics II (Kinetics)","EMM 211",2],["Electrical Engineering II","EMM 214",2],["Principles of Engineering Design","EMM 217",2],["Aircraft Structures I","EAR 300",3],["Aerodynamics I","EAR 305",3],["Aerodynamics II","EAR 309",3],["Digital Electronics","EAR 313",3],["Engineering Design I","EBE 301",3],["Mechanics of Machines II","EBE 304",3],["Solid and Structural Mechanics I","EBE 306",3],["Basics of Medical Biochemistry","EBM 302",3],["Mathematics X","ECU 301",3],["Soil Mechanics I","ECV 301",3],["Public Health Engineering I","ECV 303",3],["Theory of Structures III","ECV 305",3],["Electromagnetic Fields","EEE 302",3],["Digital Electronics I","EEE 305",3],["Engineering Electronics","EMM 300",3],["Strength of Materials","EMM 302",3],["Fluid Mechanics III","EMM 312",3],["Manufacturing Work Study","EMM 314",3],["Propulsion","EAR 400",4],["Control Systems II","EAR 402",4],["Telecommunications","EAR 405",4],["Gas Dynamics and Propulsion","EAR 407",4],["Aerospace Vibration and Control","EAR 410",4],["Aerospace Engineering Project I","EAR 413",4],["Agricultural Process Engineering I","EBE 402",4],["Water Resources Engineering","EBE 405",4],["Medical Physiology for Biomedical Engineers I","EBM 402",4],["Traffic Engineering I","ECV 400",4],["Foundation Engineering I","ECV 403",4],["Theory of Structures V","ECV 405",4],["Analogue Electronics III","EEE 403",4],["Power Electronics","EEE 405",4],["Fluid Mechanics IV","EMM 400",4],["Heat Transfer","EMM 407",4],["Manufacturing Processes I","EMM 409",4],["Industrial Ergonomics","EMM 414",4],["Aircraft & Spacecraft Flight Dynamics","EAR 501",5],["Radar & Satellite Systems","EAR 504",5],["Aircraft Vibration & Aero Elasticity","EAR 506",5],["Aircraft System Design","EAR 510",5],["Aerospace Law, Safety & Management","EAR 513",5],["Engineering Design Project I","EBE 501",5],["Quality Control Methods","EBE 503",5],["Renewable Energy","EBE 506",5],["Introduction to Bioinformatics","EBM 502",5],["Medical Physiology and Anatomy for Biomedical Engineers II","EBM 505",5],["Engineering Practice & Ethics","ECU 500",5],["Structural Design III (Studio)","ECV 501",5],["Construction Management","ECV 504",5],["Public Health Engineering III","ECV 506",5],["Power Transmission and Distribution","EEE 504",5],["Mobile and Wireless Communication","EEE 509",5],["Satellite Communication","EEE 545",5],["Programmable Logic Controllers","EEE 556",5]];
+  // Muted cover pairs: [cover, text, spine]
+  const PAL = [['#25313B','#E6E0D2','#18212A'],['#D9D0BE','#2B2A27','#B8AE9A'],['#1C1F23','#C9A64A','#111316'],['#4B5A4E','#E6E0D2','#36423A'],
+    ['#6A3F3B','#EADFCF','#4E2D2A'],['#5D6A75','#EFEAE0','#46515B'],['#E9E3D6','#3A3934','#C9C2B3'],['#A88B45','#16140F','#86703A']];
+  const MOT = ['radial-gradient(circle at 78% 82%,var(--f) 0 34%,transparent 35%)',
+    'radial-gradient(circle,var(--f) 0 22%,transparent 24%) 0 0/14% 10%',
+    'repeating-radial-gradient(circle at 100% 100%,var(--f) 0 4%,transparent 4% 12%)',
+    'linear-gradient(150deg,transparent 58%,var(--f) 58%)',
+    'repeating-linear-gradient(90deg,var(--f) 0 9%,transparent 9% 18%) 0 100%/100% 34% no-repeat'];
+  const YR = ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'];
+  const row = document.getElementById('brow'), wrap = document.getElementById('bwrap');
+  const one = BOOKS.map(([n, code, y], i) => { const [c, f, sp] = PAL[(i * 3) % PAL.length];
+    return `<div class="bk"><div class="bi" style="--c:${c};--f:${f};--s:${sp}"><div class="cv3" style="--m:${MOT[(i * 2 + y) % MOT.length]};--k:${Math.min(1, 9.5 / Math.max(...n.split(' ').map(w => w.length))).toFixed(2)}"><b>${n.replace(/&/g, '&amp;')}</b><small><span>${YR[y - 1]}</span><span>${code}</span></small></div></div></div>`; }).join('');
+  row.innerHTML = one + one;   // two copies so the loop never shows a gap
+  const slots = [...row.children], inner = slots.map(s => s.firstElementChild);
+  const st = slots.map(() => ({ lift: 0, vel: 0 }));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!fine) document.getElementById('bhint').textContent = 'Touch the shelf';
+  if (reduce) { document.getElementById('bhint').hidden = true; return; }
+
+  let x = 0, half = 0, speed = 22, push = 0, onScreen = false, t = 0;
+  const ptr = { x: 0, on: false, until: 0 };
+  const measure = () => { half = row.scrollWidth / 2; };
+  measure(); addEventListener('resize', measure);
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(wrap);
+
+  // Mouse: follow it. Touch: follow the finger, and a horizontal drag nudges the shelf along.
+  let lastX = null;
+  const at = (cx, hold) => { ptr.x = cx; ptr.on = true; ptr.until = performance.now() + hold; };
+  wrap.addEventListener('pointermove', e => { at(e.clientX, e.pointerType === 'mouse' ? 1e9 : 1400);
+    if (e.pointerType !== 'mouse' && lastX != null) push += (e.clientX - lastX) * 1.2; lastX = e.clientX; });
+  wrap.addEventListener('pointerdown', e => { at(e.clientX, 1400); lastX = e.clientX; });
+  wrap.addEventListener('touchstart', e => at(e.touches[0].clientX, 1400), { passive: true });
+  wrap.addEventListener('touchmove', e => at(e.touches[0].clientX, 1400), { passive: true });
+  ['pointerup', 'pointercancel'].forEach(k => wrap.addEventListener(k, () => { lastX = null; }));
+  wrap.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') ptr.on = false; lastX = null; });
+
+  gsap.ticker.add((_, dtMs) => {
+    if (!onScreen) return;
+    const dt = Math.min(.05, dtMs / 1000); t += dt;
+    if (ptr.on && performance.now() > ptr.until) ptr.on = false;
+    // drift left; slow down under the pointer so a title can be read
+    x -= (ptr.on ? speed * .25 : speed) * dt; x += push * dt * 6; push *= Math.pow(.02, dt);
+    if (half) { while (x <= -half) x += half; while (x > 0) x -= half; }
+    row.style.transform = `translate3d(${x}px,0,0)`;
+    const H = inner[0].offsetHeight;
+    const cx = slots.map(s => { const r = s.getBoundingClientRect(); return r.left + r.width / 2; });
+    const vw = innerWidth;
+    for (let i = 0; i < slots.length; i++) {
+      if (cx[i] < -150 || cx[i] > vw + 150) continue;
+      let target;
+      if (ptr.on) { const d = (cx[i] - ptr.x) / (H * .75); target = Math.exp(-d * d); }
+      else target = .45 * Math.max(0, Math.sin(t * 1.3 - cx[i] / 70)) ** 6;   // a slow wave rolls along when idle
+      const u = st[i];
+      for (let k = 0; k < 4; k++) { const h = dt / 4; u.vel += ((target - u.lift) * 90 - u.vel * 12) * h; u.lift += u.vel * h; }
+      inner[i].style.transform = `translate3d(0,${-u.lift * H * .42}px,${u.lift * 30}px) rotateX(${-u.lift * 7}deg)`;
+    }
+  });
 })();
 </script>
 </body>
