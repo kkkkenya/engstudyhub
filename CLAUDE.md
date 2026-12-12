@@ -13,7 +13,11 @@ Plan and status: C:\Users\grego\Downloads\discord-sync-bot\fixplan.md (local onl
 
 ## Rules
 - Work on main; commit and push (Vercel deploys main). Tag before risky changes.
-- Fonts: system stack only, no web fonts. Motion: CSS only, minimal (owner's call).
+- Fonts: system stack only, no web fonts. Motion: CSS only, minimal (owner's call), except /crux/.
+- /crux/ (owner's call, 2026-12-12) uses GSAP 3.13 + ScrollTrigger from cdnjs and Lenis (vendored in crux/vendor/),
+  and honours prefers-reduced-motion. Edit crux/index.html directly. Keep its head tags, How to pay steps,
+  download card (the data-crux fields), setup steps, footer and the ESO sky photo credit (CC BY 4.0 requires it).
+  The page before the redesign is tagged crux-page-before-redesign.
 - Copy (fixplan Appendix E): plain and short, labels not slogans, no hype words, no unverifiable numbers.
   Run python ~/.claude/skills/slopmonster/tools/deslop.py <file> on changed copy.
 - Images: WebP with width/height and srcset; hero fetchpriority="high", others loading="lazy".
