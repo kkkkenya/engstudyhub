@@ -114,6 +114,24 @@
     box-shadow:0 10px 34px rgba(201,166,74,.16)}
 
 
+
+  /* Get Crux buttons, top and bottom of the page */
+  .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;margin:0 auto;padding:12px 14px}
+  .cta a{display:flex;align-items:center;gap:10px;min-height:64px;padding:10px 14px;border-radius:16px;text-decoration:none;line-height:1.2}
+  .cta svg{width:24px;height:24px;flex:none}
+  .cta b{display:block;font-size:15px;font-weight:800}
+  .cta small{display:block;font-size:12px;font-weight:600;opacity:.75;margin-top:2px}
+  .cta .web{background:#F2C200;color:#0B0F14;box-shadow:0 8px 22px -8px rgba(242,194,0,.65)}
+  .cta .win{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.16)}
+  .cta .web:hover{background:#FFD21F}.cta .win:hover{background:rgba(255,255,255,.13)}
+  @media (max-width:520px){.cta small{display:none}.cta b{font-size:14.5px}.cta a{min-height:58px;padding:10px 12px}}
+  @media (min-width:700px){.cta{grid-template-columns:1.15fr 1fr;padding:16px 22px}.cta a{min-height:72px;padding:12px 20px}.cta b{font-size:17px}.cta svg{width:28px;height:28px}}
+  .cta-end{max-width:760px;margin:64px auto 0;padding:0 8px;text-align:center}
+  .cta-end h2{font-family:var(--display);font-size:34px;letter-spacing:-.02em;padding:0 14px}
+  .cta-end p{color:#C3CBD2;margin:8px 14px 0}
+  .cta-bot{margin-top:14px}
+  @media (max-width:520px){.cta-bot{grid-template-columns:1fr}.cta-bot small{display:block}}
+
   /* How to pay, download and setup: copy from the live page, dark styling */
   .join,.getc{padding:56px 22px 8px}
   .jwrap,.gwrap{max-width:1040px;margin:0 auto}
@@ -284,8 +302,13 @@
 <body>
 <header class="hdr dark">
   <a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34"><span><strong>Engineering Hub</strong><small>Study, Build, Launch</small></span></a>
-  <a class="pill" href="#download"><i></i>Get Crux</a>
+  <a class="pill" href="https://crux.engineeringhub.site/auth/login"><i></i>Open Crux</a>
 </header>
+
+<div class="cta cta-top" role="group" aria-label="Get Crux">
+  <a class="web" href="https://crux.engineeringhub.site/auth/login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><b>Use Crux in your browser</b><small>Any phone or laptop. Sign in with Discord.</small></span></a>
+  <a class="win" href="https://github.com/kkkkenya/crux-desktop/releases/latest/download/Crux-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span><b>Download for Windows</b><small>Windows 10 or 11 · <span data-crux="size">205 MB</span></small></span></a>
+</div>
 
 <section class="stage" id="stage" aria-label="Crux puts your files into their units: 201 units, first year to fifth">
   <div class="prog" aria-hidden="true"><i id="prog"></i></div>
@@ -435,6 +458,15 @@
         </ol>
       </div>
   </div>
+</section>
+
+<section class="cta-end" aria-labelledby="endH">
+  <h2 id="endH">Start with Crux</h2>
+  <p>Use it in your browser now, or download the Windows app for your laptop.</p>
+  <div class="cta cta-bot" role="group" aria-label="Get Crux">
+  <a class="web" href="https://crux.engineeringhub.site/auth/login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><b>Use Crux in your browser</b><small>Any phone or laptop. Sign in with Discord.</small></span></a>
+  <a class="win" href="https://github.com/kkkkenya/crux-desktop/releases/latest/download/Crux-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span><b>Download for Windows</b><small>Windows 10 or 11 · <span data-crux="size">205 MB</span></small></span></a>
+</div>
 </section>
 
 <footer class="sf">
