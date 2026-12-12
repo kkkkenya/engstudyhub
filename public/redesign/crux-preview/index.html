@@ -68,7 +68,7 @@
   .prog{position:absolute;left:0;right:0;top:0;height:2px;z-index:60;background:rgba(255,255,255,.06)}
   .prog i{display:block;height:100%;background:#F2C200;transform-origin:0 50%;transform:scaleX(0)}
 
-  .caps{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));height:56px;pointer-events:none}
+  .caps{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));height:56px;pointer-events:none;z-index:45}
   .cap{position:absolute;left:22px;right:22px;bottom:0;text-align:center;opacity:0}
   .cap b{display:block;font-size:18px;letter-spacing:-.01em}
   .cap span{color:#9AA4AE;font-size:13.5px}
@@ -87,16 +87,11 @@
 
 
   /* Shelf: a looping row of unit books that rise toward the pointer or finger */
-  .books{padding:72px 0 24px;overflow:hidden;position:relative}
-  .books .head{max-width:540px;margin:0 auto;padding:0 22px;text-align:center}
-  .books .eyebrow{color:#C9A64A}
-  .books h2{font-family:var(--display);font-size:34px;line-height:1.05;letter-spacing:-.02em;margin-top:8px}
-  .books .head p{color:#C3CBD2;margin-top:10px}
-  .books .head a{color:#E7D9AE;text-decoration:underline;text-underline-offset:4px}
-  .bwrap{position:relative;overflow:hidden;height:calc(var(--bw) * 1.5 + 120px);margin-top:18px;perspective:1100px;perspective-origin:50% 0%;touch-action:pan-y;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-  .books{--bw:74px;--bg:9px}
-  @media (min-width:700px){.books{--bw:104px;--bg:12px}.books h2{font-size:44px}}
+  .stage{--bw:58px;--bg:7px}
+  @media (min-width:700px){.stage{--bw:100px;--bg:12px}}
+  .bwrap{position:absolute;left:0;right:0;top:calc(52% - (var(--bw) * 1.5 + 120px) / 2);z-index:18;opacity:0;overflow:hidden;
+    height:calc(var(--bw) * 1.5 + 120px);perspective:1100px;perspective-origin:50% 0%;touch-action:pan-y;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
   .tilt{position:absolute;left:0;right:0;bottom:46px;transform:rotateX(14deg) rotateY(-16deg);transform-style:preserve-3d}
   .brow{display:flex;align-items:flex-end;gap:var(--bg);width:max-content;transform-style:preserve-3d;will-change:transform}
   .bk{flex:none;width:var(--bw);height:calc(var(--bw) * 1.5);transform-style:preserve-3d}
@@ -110,7 +105,6 @@
   .cv3 small{position:relative;margin-top:auto;display:flex;justify-content:space-between;font-size:calc(var(--bw) * .085);font-weight:700;opacity:.72;letter-spacing:.04em}
   .ledge{position:absolute;left:-5%;right:-5%;bottom:40px;height:3px;background:linear-gradient(90deg,transparent,#8A7434 20%,#C9A64A 50%,#8A7434 80%,transparent);
     box-shadow:0 10px 34px rgba(201,166,74,.16)}
-  .bhint{text-align:center;color:#7D8792;font-size:12.5px;margin-top:2px}
 
   /* Swipe tour: real Crux screens, one unit each */
   .tour{padding:64px 0 10px;overflow:hidden}
@@ -235,25 +229,16 @@
   <span class="pill"><i></i>Crux</span>
 </header>
 
-<section class="stage" id="stage" aria-label="Crux sorts your files by unit, then works through a past-paper question with you">
+<section class="stage" id="stage" aria-label="Crux puts your files into their units: 201 units, first year to fifth">
   <div class="prog" aria-hidden="true"><i id="prog"></i></div>
   <div class="glow" id="glow" aria-hidden="true"></div>
   <div class="word" id="word" aria-hidden="true"><span class="base">CRUX</span><span class="fill">CRUX</span></div>
   <div id="labels" aria-hidden="true"></div>
+  <div class="bwrap" id="bwrap" aria-hidden="true"><div class="ledge"></div><div class="tilt"><div class="brow" id="brow"></div></div></div>
   <div id="items" aria-hidden="true"></div>
 
   <div class="cue" id="cue"><i></i><span>Scroll<br><span id="cueHint" style="opacity:.7"></span></span></div>
   <div class="caps" id="caps"></div>
-</section>
-
-<section class="books" id="books" aria-labelledby="booksH">
-  <div class="head">
-    <span class="eyebrow">The library</span>
-    <h2 id="booksH">Your unit is most likely here</h2>
-    <p>201 units, first year to fifth, each with its past papers, CATs and notes. <a href="/units/">See every unit</a></p>
-  </div>
-  <div class="bwrap" id="bwrap" aria-hidden="true"><div class="ledge"></div><div class="tilt"><div class="brow" id="brow"></div></div></div>
-  <p class="bhint" id="bhint">Move across the shelf</p>
 </section>
 
 <section class="tour" id="tour" aria-labelledby="tourH">
@@ -403,12 +388,6 @@
   const N = els.length, OPEN = 0;
   const memberIdx = ITEMS.map((it, i) => ITEMS.slice(0, i).filter(x => x[0] === it[0]).length);   // 0,1,2 inside its unit
 
-  // labels: year headings and unit names
-  const labels = document.getElementById('labels');
-  const yrs = ['First year', 'Second year'].map(t => { const d = document.createElement('div'); d.className = 'yr'; d.textContent = t; labels.appendChild(d); return d; });
-  const mk = (cls, g, html = '') => { const d = document.createElement('div'); d.className = cls; d.style.setProperty('--u', U[g].c); d.innerHTML = html; holder.appendChild(d); return d; };
-  const folders = U.map((u, g) => ({ b: mk('fb', g), f: mk('ff', g, `<b>${u.name}</b><small>${ITEMS.filter(x => x[0] === g).length} files</small>`) }));
-  folders.forEach(F => { F.b.style.zIndex = 33; F.f.style.zIndex = 38; });
 
   const stage = document.getElementById('stage');
 
@@ -426,18 +405,6 @@
     Object.assign(L, { W, H, cx: W / 2, cy: H * .40, base: W < 520 ? .78 : 1.05 });
     L.rings = RING.map(r => ({ rx: Math.min(W * r.rx, 540), ry: H * r.ry, sp: r.sp, a0: r.a0, up: r.up }));
 
-    // sorted: two rows (first year, second year), three fanned stacks each
-    const span = Math.min(W - 12, 720), colW = span / 3;
-    L.colW = colW;
-    // sorted: each unit gets a folder; files slide in with their tops showing
-    L.fw = Math.min(colW - 14, W < 520 ? 118 : 190); L.fh = L.fw * .74; L.ffh = L.fh * .7;
-    L.fs = L.fh * .92 / 108;
-    const row0 = Math.max(H * (W < 520 ? .19 : .2), 84), rowGap = L.fh + 96;
-    L.yr = [0, 1].map(r => ({ x: L.cx, y: row0 + r * rowGap }));
-    L.grp = U.map((u, g) => { const r = u.year - 1, c = g % 3; return { x: L.cx + (c - 1) * colW, y: L.yr[r].y + 58 + L.fh / 2 }; });
-    folders.forEach((F, g) => { const G = L.grp[g];
-      Object.assign(F.b.style, { left: G.x - L.fw / 2 + 'px', top: G.y - L.fh / 2 + 'px', width: L.fw + 'px', height: L.fh + 'px' });
-      Object.assign(F.f.style, { left: G.x - L.fw / 2 + 'px', top: G.y + L.fh / 2 - L.ffh + 'px', width: L.fw + 'px', height: L.ffh + 'px' }); });
     L.wordY = H * .07 - H * .40; L.wordS = .26;
 
   }
@@ -460,7 +427,7 @@
   /* ---------- per-frame drawing ---------- */
   const P = { intro: 0, mix: 0, open: 0, dim: 0, tile: 1 };
   let T = 0;
-  const ox = new Float32Array(N), oy = new Float32Array(N), hv = new Float32Array(N), spread = new Float32Array(U.length);
+  const ox = new Float32Array(N), oy = new Float32Array(N), hv = new Float32Array(N), landed = new Uint8Array(N);
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -471,27 +438,35 @@
     return { x: L.cx + Math.cos(a) * R.rx, y: L.cy + R.up * (R.ry * .95 + d * R.ry) + Math.sin(T * 1.3 + i) * 4,
       s: L.base * (.62 + .32 * (d + 1) / 2), o: .4 + .6 * (d + 1) / 2, z: d > 0 ? 30 : 10, r: ROT[i] + Math.sin(T * .9 + i) * 5, d };
   }
-  function fanSlot(i) {
-    const g = ITEMS[i][0], j = memberIdx[i] - 1, sp = spread[g], G = L.grp[g];
-    const front = G.y + L.fh / 2 - L.ffh, peek = L.fh * (.3 - memberIdx[i] * .07 + sp * .32);
-    return { x: G.x + j * L.fw * .17 * (1 + sp * .5), y: front - peek + 54 * L.fs, r: j * (3 + 6 * sp), s: L.fs, z: 34 + memberIdx[i] };
+  // Each file flies into its unit's book on the shelf. Books are found by title; of the two copies the
+  // loop keeps, the one nearest the middle is used.
+  const shelfEl = document.getElementById('bwrap');
+  let bookIdx = null, slots = null;
+  const B = U.map(() => ({ x: 0, y: 0, h: 80, k: -1 }));
+  function readBooks() {
+    if (!bookIdx) { slots = [...document.querySelectorAll('#brow .bk')]; if (!slots.length) return;
+      bookIdx = U.map(u => slots.map((s, k) => s.textContent.startsWith(u.name + 'Year') ? k : -1).filter(k => k >= 0)); }
+    const sr = stage.getBoundingClientRect();
+    U.forEach((u, g) => { let best = null;
+      for (const k of bookIdx[g]) { const r = slots[k].getBoundingClientRect(), cx = r.left + r.width / 2 - sr.left;
+        if (!best || Math.abs(cx - L.cx) < Math.abs(best.x - L.cx)) best = { x: cx, y: r.top + r.height * .42 - sr.top, h: r.height, k }; }
+      if (best) Object.assign(B[g], best); });
+  }
+  function bookSlot(i) {
+    const b = B[ITEMS[i][0]], j = memberIdx[i] - 1;
+    return { x: b.x + j * b.h * .1, y: b.y + j * b.h * .05, r: j * 6, s: b.h * .55 / 108, z: 40 };
   }
   function render(dt) {
     if (P.mix < 1 && !reduce) T += dt * (1 - P.mix * .8);
     ptr.sx += (ptr.x - ptr.sx) * .18; ptr.sy += (ptr.y - ptr.sy) * .18;
     const live = ptr.on && !reduce;
-    // which stack is under the pointer
-    const sorted = P.mix > .98 && P.open < .02;
-    for (let g = 0; g < U.length; g++) {
-      const G = L.grp[g], over = live && sorted && Math.abs(ptr.sx - G.x) < L.colW * .5 && Math.abs(ptr.sy - G.y) < L.fh * .85;
-      spread[g] += ((over ? 1 : 0) - spread[g]) * .14;
-    }
-    const pe = ease(P.open);
-    const fo = ease(clamp((P.mix - .1) / .35, 0, 1)), fop = fo * P.intro * (1 - P.dim * .92);
-    for (let g = 0; g < U.length; g++) { const tr = `translateY(${(1 - fo) * 24}px) scale(${.8 + .2 * fo})`;
-      folders[g].b.style.opacity = folders[g].f.style.opacity = fop; folders[g].b.style.transform = folders[g].f.style.transform = tr; }
+    readBooks();
+    // the shelf rises in as the files start to move, and holds still until they have all landed
+    const so = ease(clamp((P.mix - .3) / .3, 0, 1));
+    shelfEl.style.opacity = so * P.intro; shelfEl.style.transform = `translateY(${(1 - so) * 40}px)`;
+    if (window.__shelf) window.__shelf.hold = P.mix < .995 ? 1 : 0;
     for (let i = 0; i < N; i++) {
-      const o = orbit(i), sl = fanSlot(i);
+      const o = orbit(i), sl = bookSlot(i);
       // dodge the pointer while orbiting
       let tx = 0, ty = 0, th = 0;
       if (live && P.mix < .9) {
@@ -504,6 +479,9 @@
       let x = lerp(o.x + ox[i], sl.x, e), y = lerp(o.y + oy[i], sl.y, e), s = lerp(o.s * (1 + hv[i] * .18), sl.s, e), r = lerp(o.r + hv[i] * 8, sl.r, e);
       let op = lerp(Math.min(1, o.o + hv[i] * .5), 1, e) * P.intro, z = e > .5 ? sl.z : (hv[i] > .3 ? 32 : o.z);
       op *= 1 - P.dim * .92;
+      op *= 1 - ease(clamp((e - .78) / .22, 0, 1));   // fades into the cover
+      if (e > .97 && !landed[i]) { landed[i] = 1; if (window.__shelf && B[ITEMS[i][0]].k >= 0) window.__shelf.bump(B[ITEMS[i][0]].k); }
+      else if (e < .85) landed[i] = 0;
       const st = els[i].style;
       st.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%) rotate(${r}deg) scale(${s})`;
       st.opacity = op; st.zIndex = z;
@@ -520,14 +498,14 @@
   /* ---------- captions ---------- */
   const CAPS = [
     ['Your files are everywhere.', 'Papers, books and notes for every unit, all mixed up.'],
-    ['Crux sorts them by unit.', 'First year and second year, each unit in its own folder.'],
+    ['Crux puts each one in its unit.', 'Every file goes into the book for that unit.'],
+    ['Your unit is most likely here.', '201 units, first year to fifth, each with its past papers, CATs and notes.'],
   ];
   const capBox = document.getElementById('caps');
   const caps = CAPS.map(([b, s]) => { const d = document.createElement('div'); d.className = 'cap'; d.innerHTML = (b ? `<b>${b}</b>` : '') + `<span${b ? '' : ' style="font-size:14.5px;color:#C3CBD2"'}>${s}</span>`; capBox.appendChild(d); return d; });
 
   /* ---------- timeline ---------- */
   gsap.set('#word', { xPercent: -50, yPercent: -50 });
-  gsap.set(yrs, { xPercent: -50, yPercent: -50 });
   gsap.set(caps[0], { autoAlpha: 1 });
   const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' } });
   const swap = (arr, a, b, at) => { if (a != null) tl.to(arr[a], { autoAlpha: 0, y: -8, duration: .15 }, at); tl.fromTo(arr[b], { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: .2 }, at + .15); };
@@ -535,19 +513,19 @@
   // 1-2: orbit, then sorted by year and unit
   tl.to(P, { mix: 1, duration: 1.2, ease: 'none' }, 0)
     .to('#cue', { autoAlpha: 0, duration: .1 }, 0)
-    .to('#word .fill', { clipPath: 'inset(0% 0 0 0)', duration: 1, ease: 'none' }, .1)
-    .to('#word', { y: () => L.wordY, scale: () => L.wordS, duration: .5 }, .85)
-    .fromTo(yrs, { autoAlpha: 0, x: i => L.yr[i].x - L.W * 0, y: i => L.yr[i].y + 8 }, { autoAlpha: 1, x: i => L.yr[i].x, y: i => L.yr[i].y, duration: .3, stagger: .1 }, .9)
+    .to('#word .fill', { clipPath: 'inset(0% 0 0 0)', duration: .8, ease: 'none' }, .1)
+    .to('#word', { y: () => L.wordY, scale: () => L.wordS, duration: .45 }, .55)
 ;
   swap(caps, 0, 1, .5);
-  tl.to({}, { duration: .5 }, 1.3);   // let the sorted shelves sit (and fan under the pointer)
+  swap(caps, 1, 2, 1.3);
+  tl.to({}, { duration: .6 }, 1.5);   // the shelf loops on its own; scrolling on leaves it
 
   const prog = document.getElementById('prog');
   if (reduce) {
     tl.progress(1).pause(); P.intro = 1;
   } else {
     ScrollTrigger.create({
-      animation: tl, trigger: stage, start: 'top 58px', end: '+=260%', pin: true, scrub: .8, invalidateOnRefresh: true,
+      animation: tl, trigger: stage, start: 'top 58px', end: '+=300%', pin: true, scrub: .8, invalidateOnRefresh: true,
       onUpdate: self => gsap.set(prog, { scaleX: self.progress }),
     });
     gsap.to(P, { intro: 1, duration: 1.2, ease: 'power2.out', delay: .1 });
@@ -772,7 +750,7 @@
     window.__plans = pt;
   })();
 
-  window.__crux = { tl, P, L, ptr, spread };
+  window.__crux = { tl, P, L, ptr, B };
 })();
 </script>
 
@@ -789,6 +767,10 @@
     'linear-gradient(150deg,transparent 58%,var(--f) 58%)',
     'repeating-linear-gradient(90deg,var(--f) 0 9%,transparent 9% 18%) 0 100%/100% 34% no-repeat'];
   const YR = ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'];
+  // The six units from the opening sit side by side so the files have somewhere to land.
+  const SIX = ['Calculus I', 'Physics I', 'Engineering Drawing I', 'Strength of Materials I', 'Circuit Theory I', 'Fluid Mechanics'];
+  const six = SIX.map(n => BOOKS.find(b => b[0] === n)), rest = BOOKS.filter(b => !SIX.includes(b[0]));
+  BOOKS.splice(0, BOOKS.length, ...rest.slice(0, 4), ...six, ...rest.slice(4));
   const row = document.getElementById('brow'), wrap = document.getElementById('bwrap');
   const one = BOOKS.map(([n, code, y], i) => { const [c, f, sp] = PAL[(i * 3) % PAL.length];
     return `<div class="bk"><div class="bi" style="--c:${c};--f:${f};--s:${sp}"><div class="cv3" style="--m:${MOT[(i * 2 + y) % MOT.length]};--k:${Math.min(1, 9.5 / Math.max(...n.split(' ').map(w => w.length))).toFixed(2)}"><b>${n.replace(/&/g, '&amp;')}</b><small><span>${YR[y - 1]}</span><span>${code}</span></small></div></div></div>`; }).join('');
@@ -797,13 +779,14 @@
   const st = slots.map(() => ({ lift: 0, vel: 0 }));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (!fine) document.getElementById('bhint').textContent = 'Touch the shelf';
-  if (reduce) { document.getElementById('bhint').hidden = true; return; }
-
-  let x = 0, half = 0, speed = 22, push = 0, onScreen = false, t = 0;
-  const ptr = { x: 0, on: false, until: 0 };
-  const measure = () => { half = row.scrollWidth / 2; };
+  let x = 0, half = 0, home = 0, speed = 22, sp = 0, push = 0, onScreen = false, t = 0;
+  const measure = () => { half = row.scrollWidth / 2;
+    home = wrap.clientWidth / 2 - (slots[4].offsetLeft + slots[9].offsetLeft + slots[9].offsetWidth) / 2; };
   measure(); addEventListener('resize', measure);
+  x = home; row.style.transform = `translate3d(${x}px,0,0)`;
+  if (reduce) return;
+  const S = window.__shelf = { hold: 1, bump: k => { st[k].vel += 7; } };
+  const ptr = { x: 0, on: false, until: 0 };
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(wrap);
 
   // Mouse: follow it. Touch: follow the finger, and a horizontal drag nudges the shelf along.
@@ -822,8 +805,14 @@
     const dt = Math.min(.05, dtMs / 1000); t += dt;
     if (ptr.on && performance.now() > ptr.until) ptr.on = false;
     // drift left; slow down under the pointer so a title can be read
-    x -= (ptr.on ? speed * .25 : speed) * dt; x += push * dt * 6; push *= Math.pow(.02, dt);
-    if (half) { while (x <= -half) x += half; while (x > 0) x -= half; }
+    if (S.hold) {   // the opening is still placing files: glide back to the six books and wait
+      let h = home; while (h - x > half / 2) h -= half; while (x - h > half / 2) h += half;
+      x += (h - x) * Math.min(1, dt * 5); sp = 0;
+    } else {
+      sp += ((ptr.on ? speed * .25 : speed) - sp) * Math.min(1, dt * 1.5);
+      x -= sp * dt; x += push * dt * 6; push *= Math.pow(.02, dt);
+      if (half) { while (x <= -half) x += half; while (x > 0) x -= half; }
+    }
     row.style.transform = `translate3d(${x}px,0,0)`;
     const H = inner[0].offsetHeight;
     const cx = slots.map(s => { const r = s.getBoundingClientRect(); return r.left + r.width / 2; });
