@@ -49,14 +49,15 @@ const back=()=>{sel=-1;gsap.to(rush,{v:0,duration:1.1,overwrite:true});gsap.to(f
 /* a finger is wider than a window: take the nearest one within reach */
 const q3=V(),hit=(e,reach)=>{if(P<.33||P>.8)return-1;const b=$('#gl').getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let n=-1,m=reach;win.forEach((w,i)=>{q3.copy(w.to).project(C);if(q3.z>1)return;const k=Math.hypot((q3.x+1)/2*b.width-x,(1-q3.y)/2*b.height-y);if(k<m){m=k;n=i}});return n};
 /* windows open by themselves as you pass, so nobody has to guess what they are */
-const peek=$('#peek'),shown=[];let cur=-1,since=0;
+const peek=$('#peek'),shown=[];let cur=-1,since=0,held=-1,now=0;
 const at2=w=>{q3.copy(w.to).project(C);return q3.z>1?null:[(q3.x+1)/2*innerWidth,(1-q3.y)/2*$('#gl').clientHeight]};
 const room=a=>a&&a[0]>(PH?70:150)&&a[0]<innerWidth-(PH?70:150)&&a[1]>innerHeight*(PH?.44:.2)&&a[1]<innerHeight-(PH?292:250);
-function showcase(t){const on=P>.365&&P<.755&&sel<0&&fly.v<.01&&hov<0&&!document.querySelector('.typing');
- if(on){const a=cur<0?null:at2(win[cur]);if(!room(a)||t-since>2.8){let n=-1,m=1e9;win.forEach((w,i)=>{if(w.u.stats.length<2||shown.includes(i))return;const b=at2(w);if(!room(b))return;const k=Math.hypot(b[0]-innerWidth*.5,b[1]-innerHeight*(PH?.5:.4));if(k<m){m=k;n=i}});
+function showcase(t){now=t;const on=P>.365&&P<.755&&sel<0&&fly.v<.01&&hov<0&&!document.querySelector('.typing');
+ if(on){const a=cur<0?null:at2(win[cur]);if(!room(a)||t-since>3.4){let n=-1,m=1e9;win.forEach((w,i)=>{if(w.u.stats.length<2||shown.includes(i))return;const b=at2(w);if(!room(b))return;const k=Math.hypot(b[0]-innerWidth*.5,b[1]-innerHeight*(PH?.5:.4));if(k<m){m=k;n=i}});
    if(n>=0){cur=n;since=t;shown.push(n);if(shown.length>8)shown.shift();HUB.peek(peek,win[n].u);peek.classList.remove('on');void peek.offsetWidth}else if(!room(a))cur=-1}}else cur=-1;
  const a=cur<0?null:at2(win[cur]);peek.classList.toggle('on',!!a);if(a){const W=peek.offsetWidth,x=Math.max(12,Math.min(innerWidth-W-12,a[0]-W/2));peek.style.translate=`${x}px ${a[1]+(PH?20:30)}px`;peek.style.setProperty('--o',a[0]-x+'px')}}
-peek.addEventListener('click',()=>{if(cur>=0)go(cur,HUB.open)});
+peek.addEventListener('pointerdown',()=>{held=cur;since=now+1});
+peek.addEventListener('click',()=>{const i=held>=0?held:cur;held=-1;if(i>=0)go(i,HUB.open)});
 $('#gl').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx.tx=e.clientX/innerWidth-.5;mx.ty=.5-e.clientY/innerHeight;if(sel>=0)return;const i=hit(e,20);if(i!==hov){hov=i;$('#gl').style.cursor=i<0?'':'pointer';const t=$('#tip');t.style.opacity=i<0?0:1;if(i>=0){const u=win[i].u;t.textContent=u.code;const s=document.createElement('span');s.textContent=u.name+', '+HUB.nf(u.n);t.append(s)}}
  if(i>=0)$('#tip').style.transform=`translate(${Math.min(e.clientX+16,innerWidth-260)}px,${e.clientY+16}px)`});
 $('#gl').addEventListener('pointerleave',()=>{hov=-1;$('#tip').style.opacity=0});
