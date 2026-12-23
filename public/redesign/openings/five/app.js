@@ -15,10 +15,10 @@ function search(q){var s=sq(q),w=q.trim().split(/\s+/).filter(function(x){return
 var D=$('dialog'),B=D.firstElementChild,SC=null,flown=false;
 function gone(){D.classList.remove('over');if(flown&&SC){flown=false;SC.back()}}
 D.addEventListener('close',gone);D.addEventListener('click',function(e){if(e.target===D)D.close()});
-function open(u){B.textContent='';B.append(el('p',u.code,'c'),el('h2',u.name));
+function open(u){B.textContent='';B.append(el('p',u.name===u.code?u.dept:u.code,'c'),el('h2',u.name));
  if(u.n){B.append(el('p',nf(u)+(u.stats.length?': '+u.stats.map(one).join(', '):''),'c'));if(u.files.length){var l=el('ul');u.files.slice(0,4).forEach(function(f){l.append(el('li',f))});B.append(l)}}
  else B.append(el('p',COUNTED?'Nobody has shared files for this unit yet. Yours could be the first.':"We haven't counted this unit's files for the website yet. Its channel on the Discord has the latest."));
- var g=el('a',u.n?'Join to open them':'Look on Discord','go');g.href=DC;var s=el('p','Free for 7 days, no card. ','fine'),a=el('a','See the unit page');a.href='https://www.engineeringhub.site/units/'+u.slug+'/';s.append(a);
+ var g=el('a',u.n?'Join to open them':'Look on Discord','go');g.href=DC;var s=el('p','Free for 7 days, no card. ','fine'),a=el('a','See the unit page');if(u.slug){a.href='https://www.engineeringhub.site/units/'+u.slug+'/';s.append(a)};
  var x=el('button','×','x');x.setAttribute('aria-label','Close');x.onclick=function(){D.close()};B.append(g,s,x);if(!D.open)D.showModal();var h=$('h2',B);h.tabIndex=-1;h.focus({preventScroll:true});D.scrollTop=0}
 window.HUB={order:ORDER,over:function(u){flown=true;D.classList.add('over');open(u)},top:function(){var c=$('.stage:not(.deep) .cap');return c&&getComputedStyle(c).position==='absolute'&&c.offsetTop<innerHeight*.4?c.offsetTop+c.offsetHeight:0},
  peek:function(e,u){e.textContent='';e.append(el('b',u.name));(u.stats.length?u.stats.slice(0,3).map(one):[nf(u)]).forEach(function(x){e.append(el('span',x))})},
@@ -34,7 +34,7 @@ function fit(){var a=Array.from(mine),h=a.filter(function(u){return u.n}),t=a.le
  F.append(el('p',v==='none'?(COUNTED?'Nobody has shared files for ':"We don't have a file count for ")+(t===1?'this unit':'these units')+' yet. Look on the Discord first, or use Crux with your own notes.':(t===1?'This unit has ':k+' of your '+t+' units have ')+(t===1?nf(h[0]):sum(h)+(k>1?' between them':''))+'.'+(k<t?' For the rest, Crux works with notes you add.':'')));
  var l=el('ul');a.sort(function(x,y){return y.n-x.n}).forEach(function(u){var i=el('li'),b=el('button','','in'),x=el('button','×','rm');b.type=x.type='button';b.append(el('b',u.name),el('span',nf(u)));b.onclick=function(){open(u)};x.setAttribute('aria-label','Remove '+u.name);x.onclick=function(){toggle(u,false)};i.append(b,x);l.append(i)});F.append(l);
  var g=el('a',v==='none'?'Open Crux':'Try it free for 7 days','go');g.href=v==='none'?CX:DC;F.append(g)}
-function tile(u){var b=el('button','','u'+(u.n?'':' off'));b.type='button';b.dataset.i=u.i;b.setAttribute('aria-pressed',mine.has(u));b.style.setProperty('--f',u.f.toFixed(2));if(u.n>=45)b.classList.add('big');var t=el('span','','t');t.append(el('b',u.name),el('small',u.code));b.append(el('i'),t,el('span',nf(u),'n'));b.onclick=function(){toggle(u)};return b}
+function tile(u){var b=el('button','','u'+(u.n?'':' off'));b.type='button';b.dataset.i=u.i;b.setAttribute('aria-pressed',mine.has(u));b.style.setProperty('--f',u.f.toFixed(2));if(u.n>=45)b.classList.add('big');var t=el('span','','t');t.append(el('b',u.name),el('small',u.name===u.code?u.year:u.code));b.append(el('i'),t,el('span',nf(u),'n'));b.onclick=function(){toggle(u)};return b}
 function list(){var a=U.filter(function(u){return(!st.dept||u.dept===st.dept)&&(!st.year||u.year===st.year)}).sort(function(a,b){return b.n-a.n||(a.code<b.code?-1:1)}),c=+(innerWidth>820?G.dataset.w:G.dataset.p);G.textContent='';(st.all?a:a.slice(0,c)).forEach(function(u){G.append(tile(u))});
  if(!a.length)G.append(el('p','No units listed for that year.','none'));more.hidden=a.length<=c;more.textContent=st.all?'Show fewer':'Show all '+a.length+(st.dept?'':' units');$$('button',deptEl).forEach(function(b){b.setAttribute('aria-pressed',b.value===st.dept)});$$('button',yearEl).forEach(function(b){b.setAttribute('aria-pressed',b.value===st.year)})}
 function pickDept(v){st.dept=v;st.all=false;list();if(SC&&body.dataset.split)SC.focus(v)}function pickYear(v){st.year=v;st.all=false;list()}
@@ -44,7 +44,7 @@ fill(yearEl,[['',yearEl.tagName==='SELECT'?'any year':'All years']].concat([1,2,
 more.onclick=function(){st.all=!st.all;list();if(!st.all)$('#units').scrollIntoView()};list();fit();
 /* search adds a unit */
 var q=$('#q'),H=$('#hits');
-function show(){H.textContent='';if(!sq(q.value))return;var h=search(q.value);h.forEach(function(u){var i=el('li'),b=el('button');b.type='button';var t=el('span');t.append(el('b',u.name),el('small',u.code));b.append(t,el('span',mine.has(u)?'Added':nf(u)));b.onclick=function(){add(u)};i.append(b);H.append(i)});if(!h.length)H.append(el('li','Not listed under that name. Try another word from the unit name.','none'))}
+function show(){H.textContent='';if(!sq(q.value))return;var h=search(q.value);h.forEach(function(u){var i=el('li'),b=el('button');b.type='button';var t=el('span');t.append(el('b',u.name),el('small',u.name===u.code?u.dept:u.code));b.append(t,el('span',mine.has(u)?'Added':nf(u)));b.onclick=function(){add(u)};i.append(b);H.append(i)});if(!h.length)H.append(el('li','Not listed under that name. Try another word from the unit name.','none'))}
 function add(u){toggle(u,true);q.value='';H.textContent='';q.focus()}
 q.oninput=show;q.onkeydown=function(e){if(e.key==='Escape')H.textContent=''};var tb;q.onfocus=function(){clearTimeout(tb);body.classList.add('typing');show()};q.onblur=function(){tb=setTimeout(function(){body.classList.remove('typing')},400)};if(q.value)show();
 $('.find form').onsubmit=function(e){e.preventDefault();var h=search(q.value);if(h[0])add(h[0])};document.addEventListener('click',function(e){if(!$('.find').contains(e.target))H.textContent=''});
