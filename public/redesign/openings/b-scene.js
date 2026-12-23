@@ -53,8 +53,8 @@ const peek=$('#peek'),shown=[];let cur=-1,since=0,held=-1,now=0;
 const at2=w=>{q3.copy(w.to).project(C);return q3.z>1?null:[(q3.x+1)/2*innerWidth,(1-q3.y)/2*$('#gl').clientHeight]};
 const room=a=>a&&a[0]>(PH?70:150)&&a[0]<innerWidth-(PH?70:150)&&a[1]>innerHeight*(PH?.44:.2)&&a[1]<innerHeight-(PH?292:250);
 function showcase(t){now=t;const on=P>.365&&P<.755&&sel<0&&fly.v<.01&&hov<0&&!document.querySelector('.typing');
- if(on){const a=cur<0?null:at2(win[cur]);if(!room(a)||t-since>3.4){let n=-1,m=1e9;win.forEach((w,i)=>{if(w.u.stats.length<2||shown.includes(i))return;const b=at2(w);if(!room(b))return;const k=Math.hypot(b[0]-innerWidth*.5,b[1]-innerHeight*(PH?.5:.4));if(k<m){m=k;n=i}});
-   if(n>=0){cur=n;since=t;shown.push(n);if(shown.length>8)shown.shift();HUB.peek(peek,win[n].u);peek.classList.remove('on');void peek.offsetWidth}else if(!room(a))cur=-1}}else cur=-1;
+ if(on){const a=cur<0?null:at2(win[cur]);if(!room(a)||t-since>3.4){let n=-1,old=1e9,m=1e9;win.forEach((w,i)=>{if(w.u.stats.length<2||i===cur)return;const b=at2(w);if(!room(b))return;const g=shown.indexOf(i)+1,k=Math.hypot(b[0]-innerWidth*.5,b[1]-innerHeight*(PH?.5:.4));if(g<old||(g===old&&k<m)){old=g;m=k;n=i}}); /* new ones first, then the one shown longest ago, so there is always a card */
+   if(n>=0){cur=n;since=t;{const k=shown.indexOf(n);if(k>=0)shown.splice(k,1)}shown.push(n);if(shown.length>8)shown.shift();HUB.peek(peek,win[n].u);peek.classList.remove('on');void peek.offsetWidth}else if(!room(a))cur=-1}}else cur=-1;
  const a=cur<0?null:at2(win[cur]);peek.classList.toggle('on',!!a);if(a){const W=peek.offsetWidth,x=Math.max(12,Math.min(innerWidth-W-12,a[0]-W/2));peek.style.translate=`${x}px ${a[1]+(PH?20:30)}px`;peek.style.setProperty('--o',a[0]-x+'px')}}
 peek.addEventListener('pointerdown',()=>{held=cur;since=now+1});
 peek.addEventListener('click',()=>{const i=held>=0?held:cur;held=-1;if(i>=0)go(i,HUB.open)});
