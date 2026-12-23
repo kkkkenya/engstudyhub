@@ -34,7 +34,7 @@ const N=win.length,wg=new THREE.PlaneGeometry(1,1),IM=new THREE.InstancedMesh(wg
 const o=new THREE.Object3D(),col=new THREE.Color(),lit=['#F2C200','#FFD84D','#FFE9A0','#F5B52A'].map(c=>new THREE.Color(c)),dark=new THREE.Color('#0D0B26'),white=new THREE.Color('#fff'),zero=new THREE.Color(0);
 win.forEach((w,i)=>{w.to=w.g.localToWorld(V(w.x,w.y,.06));w.q=new THREE.Quaternion().setFromEuler(w.g.rotation);w.from=V(w.to.x*1.7+(rnd()-.5)*46,40+rnd()*62,-95-rnd()*40);w.dl=rnd()*.45;w.c=w.u.n?lit[i%4]:dark;w.dim=0;w.pop=0});
 let P=0,sel=-1,hov=-1,fly={v:0};const wake={v:0};
-function windows(m,t){win.forEach((w,i)=>{const e=ease((m-w.dl)/.55);o.position.lerpVectors(w.from,w.to,e);o.position.y-=Math.sin(e*Math.PI)*6;o.quaternion.copy(w.q);const k=.42+(w.w-.42)*e;w.pop+=((hov===i?1:0)-w.pop)*.2;w.dim+=((sel>=0&&sel!==i?1:0)-w.dim)*.12;const s=1+w.pop*.22;o.scale.set(k*s,(.42+(1.24-.42)*e)*s,1);o.updateMatrix();IM.setMatrixAt(i,o.matrix);
+function windows(m,t){win.forEach((w,i)=>{const e=ease((m-w.dl)/.55);o.position.lerpVectors(w.from,w.to,e);o.position.y-=Math.sin(e*Math.PI)*6;o.quaternion.copy(w.q);const k=.42+(w.w-.42)*e;w.pop+=((hov===i||cur===i?1:0)-w.pop)*.2;w.dim+=((sel>=0&&sel!==i?1:0)-w.dim)*.12;const s=1+w.pop*.5;o.scale.set(k*s,(.42+(1.24-.42)*e)*s,1);o.updateMatrix();IM.setMatrixAt(i,o.matrix);
   const on=w.u.n?1:w===last?wake.v:0;col.copy(white).lerp(w===last&&on?col.copy(dark).lerp(lit[0],on):w.c,e*.999);if(e<.02)col.copy(white);const tw=e>.98?1:.75+.25*Math.sin(t*2+i);col.multiplyScalar(tw*(1-.72*w.dim));IM.setColorAt(i,col);
   o.scale.multiplyScalar(2.9);o.translateZ(.03);o.updateMatrix();GL.setMatrixAt(i,o.matrix);GL.setColorAt(i,col.copy(on||e<.5?lit[0]:zero).multiplyScalar((on||e<.5?.5:0)*(1-w.dim)))});
  IM.instanceMatrix.needsUpdate=GL.instanceMatrix.needsUpdate=IM.instanceColor.needsUpdate=GL.instanceColor.needsUpdate=true}
@@ -48,10 +48,19 @@ const go=(i,cb)=>{flyTo=sel=i;hov=-1;gsap.to(rush,{v:1,duration:.9,ease:'power2.
 const back=()=>{sel=-1;gsap.to(rush,{v:0,duration:1.1,overwrite:true});gsap.to(fly,{v:0,duration:1.1,ease:'power2.inOut',overwrite:true})};
 /* a finger is wider than a window: take the nearest one within reach */
 const q3=V(),hit=(e,reach)=>{if(P<.33||P>.8)return-1;const b=$('#gl').getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let n=-1,m=reach;win.forEach((w,i)=>{q3.copy(w.to).project(C);if(q3.z>1)return;const k=Math.hypot((q3.x+1)/2*b.width-x,(1-q3.y)/2*b.height-y);if(k<m){m=k;n=i}});return n};
+/* windows open by themselves as you pass, so nobody has to guess what they are */
+const peek=$('#peek'),shown=[];let cur=-1,since=0;
+const at2=w=>{q3.copy(w.to).project(C);return q3.z>1?null:[(q3.x+1)/2*innerWidth,(1-q3.y)/2*$('#gl').clientHeight]};
+const room=a=>a&&a[0]>(PH?70:150)&&a[0]<innerWidth-(PH?70:150)&&a[1]>innerHeight*(PH?.44:.2)&&a[1]<innerHeight-(PH?292:250);
+function showcase(t){const on=P>.365&&P<.755&&sel<0&&fly.v<.01&&hov<0&&!document.querySelector('.typing');
+ if(on){const a=cur<0?null:at2(win[cur]);if(!room(a)||t-since>2.8){let n=-1,m=1e9;win.forEach((w,i)=>{if(w.u.stats.length<2||shown.includes(i))return;const b=at2(w);if(!room(b))return;const k=Math.hypot(b[0]-innerWidth*.5,b[1]-innerHeight*(PH?.5:.4));if(k<m){m=k;n=i}});
+   if(n>=0){cur=n;since=t;shown.push(n);if(shown.length>8)shown.shift();HUB.peek(peek,win[n].u);peek.classList.remove('on');void peek.offsetWidth}else if(!room(a))cur=-1}}else cur=-1;
+ const a=cur<0?null:at2(win[cur]);peek.classList.toggle('on',!!a);if(a){const W=peek.offsetWidth,x=Math.max(12,Math.min(innerWidth-W-12,a[0]-W/2));peek.style.translate=`${x}px ${a[1]+(PH?20:30)}px`;peek.style.setProperty('--o',a[0]-x+'px')}}
+peek.addEventListener('click',()=>{if(cur>=0)go(cur,HUB.open)});
 $('#gl').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx.tx=e.clientX/innerWidth-.5;mx.ty=.5-e.clientY/innerHeight;if(sel>=0)return;const i=hit(e,20);if(i!==hov){hov=i;$('#gl').style.cursor=i<0?'':'pointer';const t=$('#tip');t.style.opacity=i<0?0:1;if(i>=0){const u=win[i].u;t.textContent=u.code;const s=document.createElement('span');s.textContent=u.name+', '+HUB.nf(u.n);t.append(s)}}
  if(i>=0)$('#tip').style.transform=`translate(${Math.min(e.clientX+16,innerWidth-260)}px,${e.clientY+16}px)`});
 $('#gl').addEventListener('pointerleave',()=>{hov=-1;$('#tip').style.opacity=0});
 $('#gl').addEventListener('click',e=>{const i=hit(e,e.pointerType==='mouse'?20:34);$('#tip').style.opacity=0;if(i>=0)go(i,HUB.open)});
 export const scene={fly:(u,cb)=>go(win.findIndex(w=>w.u===u),cb),back,clear:()=>1-ease(fly.v*2),busy:()=>fly.v>0||rush.v>0||Math.abs(mx.tx-mx.x)+Math.abs(mx.ty-mx.y)>.004||(wake.v>0&&wake.v<1),
  frame(p,t,d,ms){P=p;if(ms)tune(ms);mx.x+=(mx.tx-mx.x)*.05;mx.y+=(mx.ty-mx.y)*.05;if(P>.9!==lit2){lit2=P>.9;gsap.to(wake,{v:lit2?1:0,duration:.5,ease:'steps(3)'})}
- const la=seg(P,.38,.45)*(1-seg(P,.76,.83));labels.forEach(l=>{l.material.opacity=la;l.visible=la>0});cl.material.opacity=.45*(1-seg(P,.1,.25));windows(Math.max(rush.v,Math.min(1,Math.max(0,(P-.08)/.27))),t);place();R.render(S,C)}};
+ const la=seg(P,.38,.45)*(1-seg(P,.76,.83));labels.forEach(l=>{l.material.opacity=la;l.visible=la>0});cl.material.opacity=.45*(1-seg(P,.1,.25));windows(Math.max(rush.v,Math.min(1,Math.max(0,(P-.08)/.27))),t);place();C.updateMatrixWorld();showcase(t);R.render(S,C)}};

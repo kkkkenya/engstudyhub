@@ -12,12 +12,14 @@ var D=$('dialog'),B=D.firstElementChild,SC=null,flown=false;
 function shut(){D.close?D.close():(D.removeAttribute('open'),gone())}function gone(){D.classList.remove('over');if(flown&&SC){flown=false;SC.back()}}
 D.addEventListener('close',gone);D.addEventListener('click',function(e){if(e.target===D)shut()});
 function open(u){B.textContent='';B.append(el('p',u.code,'c'),el('h2',u.name));
- if(u.n){B.append(el('p',nf(u.n)+(u.stats.length?': '+u.stats.map(function(x){return x.replace(/^1 (past paper|CAT|assignment|lab|tutorial|book|slide)s\b/,'1 $1')}).join(', '):'')));var l=el('ul');u.files.slice(0,4).forEach(function(f){l.append(el('li',f))});B.append(l)}
+ if(u.n){B.append(el('p',nf(u.n)+(u.stats.length?': '+u.stats.map(function(x){return one(x)}).join(', '):'')));var l=el('ul');u.files.slice(0,4).forEach(function(f){l.append(el('li',f))});B.append(l)}
  else{var p=el('p',"Nobody has shared files for this unit yet. If you have some, add them. Share 10 the Hub doesn't have and Mimosa is free for the semester.");p.style.margin='14px 0 18px';B.append(p)}
  var g=el('a',u.n?'Join free on Discord':'Share files on Discord','go');g.href=DC;var s=el('small',u.n?'7 days free, no card. Then from KES 50 a semester. ':'');var a=el('a','Open the unit page');a.href='https://www.engineeringhub.site/units/'+u.slug+'/';s.append(a);
  var x=el('button','×','x');x.setAttribute('aria-label','Close');x.onclick=shut;B.append(g,s,x);if(D.open)return;D.showModal?D.showModal():D.setAttribute('open','');D.scrollTop=0}
 function over(u){flown=true;D.classList.add('over');open(u)}
-window.HUB={open:over,nf:nf};
+function one(x){return x.replace(/^1 notes & lectures/,'1 note or lecture').replace(/^1 (past paper|CAT|assignment|lab|tutorial|reference book|slide)s\b/,'1 $1')}
+window.HUB={open:over,nf:nf,peek:function(e,u){e.textContent='';e.append(el('b',u.name));u.stats.slice(0,3).forEach(function(x){e.append(el('span',one(x)))})}};
+var sp=$('.sample');if(sp){var su=U.filter(function(u){return u.slug.indexOf('ear-311')>=0})[0];HUB.peek(sp,su);sp.onclick=function(){open(su)}}
 /* search */
 var q=$('#q'),l=$('#hits'),stage=$('.stage'),touch=matchMedia('(pointer:coarse)').matches;
 function show(){l.textContent='';if(!sq(q.value))return;var h=search(q.value);
