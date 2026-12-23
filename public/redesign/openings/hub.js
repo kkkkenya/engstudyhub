@@ -20,7 +20,7 @@ var q=$('#q'),l=$('#hits');function show(){l.textContent='';if(!sq(q.value))retu
  h.forEach(function(u){var i=el('li'),b=el('button',u.code+' '+u.name);b.type='button';b.append(el('span',nf(u.n)));b.onclick=function(){pick(u)};i.append(b);l.append(i)});
  if(!h.length){var i=el('li');i.append(el('p','Not listed under that name. Try another word from the unit name, or describe the unit to Crux and it finds the match.'));l.append(i)}}
 function pick(u){l.textContent='';q.blur();open(u)}
-q.oninput=show;q.onkeydown=function(e){if(e.key==='Escape')l.textContent=''};
+q.oninput=show;if(q.value&&document.activeElement===q)show(); /* typed before this script arrived */q.onkeydown=function(e){if(e.key==='Escape')l.textContent=''};
 $('.find form').onsubmit=function(e){e.preventDefault();var h=search(q.value);if(h[0])pick(h[0]);else{show();if(!sq(q.value))q.focus()}};
 document.addEventListener('click',function(e){if(!$('.find').contains(e.target))l.textContent=''});
 /* browse */
