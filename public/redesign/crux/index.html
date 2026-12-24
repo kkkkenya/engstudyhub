@@ -1,26 +1,63 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Crux · Engineering Study Hub</title>
-<meta name="description" content="A study app for university students. Questions from your past papers and books, full worked solutions, a study guide for each topic, and notes that stay on screen.">
-<link rel="canonical" href="https://www.engineeringhub.site/crux/">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<meta name="theme-color" content="#0B0F14">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Engineering Study Hub">
-<meta property="og:title" content="Crux: a study app built from your past papers">
-<meta property="og:description" content="Questions from your past papers and books, full worked solutions, a study guide for each topic, and notes that stay on screen.">
-<meta property="og:url" content="https://www.engineeringhub.site/crux/">
-<meta property="og:image" content="https://www.engineeringhub.site/crux/crux-share-1200.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/base.v1.css">
-<link rel="stylesheet" href="vendor/lenis.css">
-<style>
-  body{background:#0B0F14;color:#E9EDF0}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>(function(){var t;try{t=localStorage.getItem("esh-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script><title>Crux · Engineering Study Hub</title><meta name="description" content="A study app for university students. Questions from your past papers and books, full worked solutions, a study guide for each topic, and notes that stay on screen."><link rel="canonical" href="https://www.engineeringhub.site/crux/"><meta property="og:type" content="website"><meta property="og:site_name" content="Engineering Study Hub"><meta property="og:title" content="Crux: a study app built from your past papers"><meta property="og:description" content="Questions from your past papers and books, full worked solutions, a study guide for each topic, and notes that stay on screen."><meta property="og:url" content="https://www.engineeringhub.site/crux/"><meta property="og:image" content="https://www.engineeringhub.site/crux/crux-share-1200.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/crux.v1.css"><link rel="stylesheet" href="vendor/lenis.css"><style>/* Shared tokens and pieces for the Crux page prototypes. Tokens copied from engineeringhub.site/crux */
+:root{
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --display:Georgia,"Times New Roman",serif;
+  --bg1:#F1F3F4;--bg2:#E6EAEC;--surface:#FBFCFC;--text:#0B0F14;--text-2:#59636D;
+  
+  --teal:#1E7A6E;--teal-bg:#D6ECE6;--red:#D64545;--green:#1F9D6B;
+}
+:where(*){margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+
+.chip-new{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:6px 12px 6px 6px;border-radius:999px;
+  background:#fff;border:1px solid var(--line)}
+.chip-new b{background:#F2C200;border-radius:999px;padding:2px 8px;font-size:11px;letter-spacing:.06em}
+
+/* ---------- Phone frame + Crux app screens (drawn at 390 x 845, scaled to fit) ---------- */
+.phone{position:relative;aspect-ratio:390/845;border-radius:44px;padding:8px;background:#0B0F14;
+  box-shadow:0 30px 60px -20px rgba(11,15,20,.45),0 0 0 1px rgba(255,255,255,.06) inset}
+.phone::after{content:"";position:absolute;top:16px;left:50%;width:30%;height:22px;transform:translateX(-50%);
+  background:#0B0F14;border-radius:999px;z-index:5}
+.phone .screen{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#E4F1ED}
+.app{position:absolute;left:0;top:0;width:390px;height:845px;transform-origin:0 0;transform:scale(var(--k,1));
+  font-family:var(--font);color:#16202A;overflow:hidden}
+.app-bg{position:absolute;inset:-40px;background:url(question-phone-light-780.webp) center/cover;filter:blur(28px) saturate(1.1);opacity:.9}
+.app-bg::after{content:"";position:absolute;inset:0;background:rgba(240,248,245,.35)}
+.app>*:not(.app-bg){position:relative}
+.app img.shot{position:absolute;left:0;top:40px;width:100%;height:calc(100% - 40px);object-fit:cover;object-position:top}
+
+.a-top{margin:52px 12px 0;height:56px;border-radius:20px;background:rgba(255,255,255,.72);backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);display:flex;align-items:center;gap:6px;padding:0 8px;box-shadow:0 4px 14px rgba(20,60,50,.06)}
+.a-unit{display:flex;align-items:center;gap:8px;white-space:nowrap;background:#fff;border-radius:14px;height:42px;padding:0 12px;font-weight:700;font-size:15px;flex:1;min-width:0}
+.a-unit i{width:9px;height:9px;border-radius:50%;background:#1F9D7A;flex:none}
+.a-unit span{color:#6B7680;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a-ico{width:34px;height:34px;display:grid;place-items:center;color:#4A5560}
+.a-ico svg{width:19px;height:19px}
+.a-card{margin:12px;padding:16px;border-radius:20px;background:rgba(251,252,252,.84);border:1px solid rgba(30,122,110,.16);
+  box-shadow:0 6px 18px rgba(20,60,50,.06)}
+.a-h{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.a-lbl{font-size:12px;font-weight:650;color:#6B7680;margin:10px 0 6px}
+.a-p{font-size:13.5px;line-height:1.55;color:#3C4650}
+.v{background:var(--teal-bg);border-radius:5px;padding:0 4px;font-weight:650;color:#16202A;white-space:nowrap}
+.a-tab{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;
+  padding:6px;border-radius:22px;background:rgba(255,255,255,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 6px 18px rgba(20,60,50,.1)}
+.a-tab .t{width:40px;height:42px;display:grid;place-items:center;color:#4A5560}
+.a-tab .t svg{width:20px;height:20px}
+.a-tab .on{display:flex;align-items:center;gap:8px;background:#fff;border-radius:16px;height:44px;padding:0 16px;font-weight:700;font-size:15px}
+.a-tab .on svg{width:18px;height:18px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.82em;line-height:1.05;margin:0 2px}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 2px}
+.m{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:1.06em}
+.btn:has(small){flex-direction:column;gap:1px;padding:9px 20px;min-height:58px;line-height:1.2}
+.btn small{display:block}
+.app>.a-tab{position:absolute}
+
+
   .stage{position:relative;height:calc(100svh - 58px);overflow:hidden;touch-action:pan-y;
     background:radial-gradient(90% 60% at 50% 42%,#151D28 0%,#0B0F14 70%),#0B0F14}
   .stage::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
@@ -297,20 +334,29 @@
       mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
   }
   @media (prefers-reduced-motion:reduce){.cue i::after{animation:none}}
-</style>
-</head>
-<body>
-<header class="hdr dark">
-  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34"><span><strong>Engineering Hub</strong><small>Study, Build, Launch</small></span></a>
-  <a class="pill" href="https://crux.engineeringhub.site/auth/login"><i></i>Open Crux</a>
-</header>
+</style><link rel="stylesheet" href="/assets/crux-2.v1.css"><link rel="preload" href="/assets/fonts/manrope-800.v1.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/manrope-400.v1.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/crux-3.v1.css"></head><body><header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Engineering Study Hub, home">
+      <span class="brand-mark" aria-hidden="true" style="background:transparent;border:0;overflow:hidden"><img src="/favicon.svg" alt="" width="38" height="38" style="display:block;width:100%;height:100%;max-width:none;max-height:none"></span>
+      <span class="brand-txt"><strong>Engineering Hub</strong><small>Study, Build, Launch</small></span>
+    </a>
+    <nav class="hnav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/crux/" aria-current="page"><span class="spark" aria-hidden="true"></span>Crux</a>
+      <a href="/units/">Units</a>
+      <a href="/#/membership">Membership</a>
+    </nav>
+    <div class="hacts">
+      <button class="hicon" id="themeBtn" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <a class="hjoin" href="https://discord.gg/7yUz2rXumm" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.9 19.9 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg><span>Join Discord</span></a>
+    </div>
+  </div>
+</header><main id="main"><section class="hero green" data-dark><div class="wrap"><div class="hero-grid"><div><p class="eyebrow">Crux, the Hub's study app</p><h1 class="h1">Get unstuck.<br><em>See every step.</em></h1><p class="lede">Crux makes questions from your past papers and books, checks your working, and explains the step you missed.</p><div class="hero-cta"><a class="btn btn--primary" href="https://crux.engineeringhub.site/auth/login" style="background:#10b981;border-color:#030712;color:#030712">Open Crux</a><a class="btn" href="https://github.com/kkkkenya/crux-desktop/releases/latest/download/Crux-Setup.exe">Download for Windows</a></div></div>
+<aside class="hero-side" aria-label="Where Crux works"><div class="hero-side-h"><span>Where it works</span><span>Version <span data-crux="version">0.10.0</span></span></div><div class="metric"><b>Phone</b><span>In your browser,<br>nothing to install</span></div><div class="metric"><b>Laptop</b><span>In your browser,<br>same account</span></div><div class="metric"><b>Windows</b><span>10 or 11,<br><span data-crux="size">205 MB</span></span></div><div class="metric"><b>7 days</b><span>Free with<br>the Hub</span></div></aside></div></div></section>
 
-<div class="cta cta-top" role="group" aria-label="Get Crux">
-  <a class="web" href="https://crux.engineeringhub.site/auth/login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><b>Use Crux in your browser</b><small>Any phone or laptop. Sign in with Discord.</small></span></a>
-  <a class="win" href="https://github.com/kkkkenya/crux-desktop/releases/latest/download/Crux-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span><b>Download for Windows</b><small>Windows 10 or 11 · <span data-crux="size">205 MB</span></small></span></a>
-</div>
 
-<section class="stage" id="stage" aria-label="Crux puts your files into their units: 201 units, first year to fifth">
+
+<section data-dark class="stage" id="stage" aria-label="Crux puts your files into their units: 223 units, first year to fifth">
   <div class="prog" aria-hidden="true"><i id="prog"></i></div>
   <div class="glow" id="glow" aria-hidden="true"></div>
   <div class="word" id="word" aria-hidden="true"><span class="base">CRUX</span><span class="fill">CRUX</span></div>
@@ -322,88 +368,24 @@
   <div class="caps" id="caps"></div>
 </section>
 
-<section class="tour" id="tour" aria-labelledby="tourH">
-  <div class="head">
-    <span class="eyebrow">Inside Crux</span>
-    <h2 id="tourH">Six units, six screens</h2>
-    <p>Swipe through. These are real screens from Crux on a phone.</p>
-  </div>
-  <div class="rail" id="rail" role="region" aria-roledescription="carousel" aria-label="Crux screens" tabindex="0"></div>
-  <div class="tcap" aria-live="polite"><span class="tag" id="tTag"></span><h3 id="tTitle"></h3><p id="tText"></p></div>
-  <div class="ctrl">
-    <button class="arrow" id="prev" type="button" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
-    <div class="dots" id="dots"></div>
-    <button class="play" id="play" type="button" aria-label="Pause the slideshow" aria-pressed="false" hidden><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg></button>
-    <button class="arrow" id="next" type="button" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-  </div>
-</section>
+<section class="show" id="tour" aria-labelledby="tourH"><div class="wrap lay"><div><h2 id="tourH">Six ways <br>it helps</h2><p class="sub">The next Crux on a phone, with example questions.</p><ol class="jobs"><li><button type="button">It draws the problem<span class="d"><span>Ask for practice and Crux writes a problem with its own diagram. Move the slider and the numbers change with it.</span></span></button></li><li><button type="button">It finds the step that went wrong<span class="d"><span>Send your working. Crux tells you which steps are right and points to the one that breaks.</span></span></button></li><li><button type="button">It explains the why<span class="d"><span>Ask why a rule works. You get the reasoning, and a graph you can move to see it happen.</span></span></button></li><li><button type="button">It splits your past papers<span class="d"><span>Every paper becomes single questions, grouped by topic. Pick one and practise it.</span></span></button></li><li><button type="button">It writes a guide for each topic<span class="d"><span>What the topic covers, what you should be able to do, and the equations to know.</span></span></button></li><li><button type="button">It sets drawing practice<span class="d"><span>A question with the dimensions you need, and the views to draw.</span></span></button></li></ol></div><div><div class="dev"><div class="ph0"><div class="sc"><i class="dim"></i></div></div><i class="lift"></i><i class="lift"></i><span class="ltag"></span><span class="ltag"></span></div><div class="sbar"><button type="button" class="pv" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg></button><button type="button" class="pp" aria-pressed="false" aria-label="Pause the screens" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="a" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="b" d="M8 5v14l11-7z"/></svg></button><button type="button" class="nx" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div><p class="mcap"><b></b><span></span></p></div></div></section>
 
-<section class="plans" id="plans" aria-labelledby="plansH">
-  <div class="pstage" id="pstage">
-    <div class="skybox" id="skybox">
-      <img src="../images/crux-night-1600.webp" srcset="../images/crux-night-1600.webp 1600w, ../images/crux-night-2400.webp 2400w" sizes="(orientation: portrait) 133vh, 100vw" width="3200" height="2400" loading="lazy" decoding="async" alt="The Southern Cross in the night sky">
-      <svg class="plines" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
-        <line pathLength="1" x1=".4784" y1=".3433" x2=".5594" y2=".6571"/>
-        <line pathLength="1" x1=".4213" y1=".5121" x2=".5788" y2=".4079"/>
-      </svg>
-      <span class="pstar" style="--fx:.5788;--fy:.4079;--s:26px;--c:#BFD4FF" aria-hidden="true"><i class="r"></i><i class="g"></i><span class="n"><b>Imai</b><small>Free trial</small></span></span>
-      <span class="pstar" style="--fx:.4784;--fy:.3433;--s:36px;--c:#FF8A4C" aria-hidden="true"><i class="r"></i><i class="g"></i><span class="n"><b>Gacrux</b><small>KES 50</small></span></span>
-      <span class="pstar left" style="--fx:.4213;--fy:.5121;--s:40px;--c:#9EC2FF" aria-hidden="true"><i class="r"></i><i class="g"></i><span class="n"><b>Mimosa</b><small>KES 500</small></span></span>
-      <span class="pstar" style="--fx:.5594;--fy:.6571;--s:54px;--c:#A9CBFF" aria-hidden="true"><i class="r"></i><i class="sp"></i><i class="g"></i><span class="n"><b>Acrux</b><small>KES 999</small></span></span>
-    </div>
-    <div class="pshade" id="pshade" aria-hidden="true"></div>
-    <div class="phead">
-      <span class="eyebrow">Plans</span>
-      <h2 id="plansH">Four stars, four plans</h2>
-      <p id="plansP">Crux comes with Hub membership, with nothing extra to pay. Each plan is named after a star in the Southern Cross. The brighter the star, the more the plan gives you.</p>
-      <div class="pchips" id="pchips" role="group" aria-label="Show a plan"><button type="button">Imai</button><button type="button">Gacrux</button><button type="button">Mimosa</button><button type="button">Acrux</button></div>
-    </div>
-    <div class="pcards" id="pcards">
-      <article class="pcard" style="--c:#BFD4FF">
-        <h3><i></i>Imai</h3>
-        <p class="pr"><b>Free</b>for 7 days</p>
-        <p class="sl">The faintest star in the cross.</p>
-        <p class="fr">Everything Gacrux has, free for your first week.</p>
-        <ul><li>Join the Discord to start</li><li>No payment, no card</li></ul>
-        <a class="btn btn-primary" href="https://discord.gg/7yUz2rXumm" target="_blank" rel="noopener noreferrer">Join the Discord</a>
-      </article>
-      <article class="pcard" style="--c:#FF8A4C">
-        <h3><i></i>Gacrux</h3>
-        <p class="pr"><b>KES 50</b>a semester</p>
-        <p class="sl">A red giant at the top of the cross.</p>
-        <p class="fr">For the past papers and notes.</p>
-        <ul><li>Every unit library: past papers, CATs, notes and tutorials, sorted by unit</li><li>Homework help and study rooms</li><li>Crux: 15 AI actions and 2 downloads a day</li></ul>
-        <a class="btn btn-dark-ghost" href="https://discord.gg/7yUz2rXumm" target="_blank" rel="noopener noreferrer">Join and start free</a>
-      </article>
-      <article class="pcard pick" style="--c:#9EC2FF">
-        <span class="pk">Our pick</span>
-        <h3><i></i>Mimosa</h3>
-        <p class="pr"><b>KES 500</b>a semester</p>
-        <p class="sl">The second brightest.</p>
-        <p class="fr">For studying with Crux most days, and building projects.</p>
-        <ul><li>Everything in Gacrux</li><li>Crux: 40 AI actions a day and unlimited downloads</li><li>Project build guides with Nairobi parts and prices</li><li>Members' channels: worked solutions, projects, dev help, hackathons and portfolio reviews</li></ul>
-        <p class="up">On Gacrux? Upgrade for KES 350.</p>
-        <a class="btn btn-primary" href="https://discord.gg/7yUz2rXumm" target="_blank" rel="noopener noreferrer">Join Mimosa</a>
-      </article>
-      <article class="pcard" style="--c:#A9CBFF">
-        <h3><i></i>Acrux</h3>
-        <p class="pr"><b>KES 999</b>a semester</p>
-        <p class="sl">The brightest. Through a telescope it splits into two stars.</p>
-        <p class="fr">For students who use Crux the most.</p>
-        <ul><li>Everything in Mimosa</li><li>Crux: 80 AI actions a day</li><li>The strongest models in the Crux desktop app, at their most thorough</li></ul>
-        <p class="up">On Mimosa? Upgrade for KES 499.</p>
-        <a class="btn btn-dark-ghost" href="https://discord.gg/7yUz2rXumm" target="_blank" rel="noopener noreferrer">Join Acrux</a>
-      </article>
-    </div>
-  </div>
-  <p class="pfoot">An AI action is one thing Crux does with AI: a worked solution, an explanation, an answer to a follow-up. You pay by M-Pesa from the Discord. <a href="#join">How to pay</a></p>
-</section>
+<section class="xs" id="plans" aria-labelledby="plans-title" data-dark><div class="stage"><div class="cam"><img src="/images/crux-night-1600.webp" srcset="/images/crux-night-1600.webp 1600w, /images/crux-night-2400.webp 2400w, /images/crux-night-3200.webp 3200w" sizes="(orientation: portrait) 133vh, 130vw" width="3200" height="2400" loading="lazy" decoding="async" alt="The Southern Cross over the Milky Way">
+<svg viewBox="0 0 4 3" preserveAspectRatio="none" aria-hidden="true"><line pathLength="1" x1="1.6852" y1="1.5363" x2="2.3152" y2="1.2237"/><line pathLength="1" x1="1.9136" y1="1.0299" x2="2.2376" y2="1.9713"/></svg></div><div class="shade"></div><div class="st i" data-x=".5788" data-y=".4079" style="--c:#D7E4FF" aria-hidden="true"><i></i><span>Imai<small>Free trial</small></span></div><div class="st g" data-x=".4784" data-y=".3433" style="--c:#FF9450" aria-hidden="true"><i></i><span>Gacrux<small>KES 50</small></span></div><div class="st m" data-x=".4213" data-y=".5121" style="--c:#A9C8FF" aria-hidden="true"><i></i><span>Mimosa<small>KES 500</small></span></div><div class="st a" data-x=".5594" data-y=".6571" style="--c:#BFD6FF" aria-hidden="true"><i></i><span>Acrux<small>KES 999</small></span></div>
+<div class="say"><div class="c"><h2 class="h2" id="plans-title">Four stars,<br><em>four plans</em></h2><p style="margin-top:16px">Crux is the Southern Cross, and each plan is one of its stars. The brighter the star, the more you get.</p></div>
+<article class="c"><h3>Imai</h3><p class="pr">Free for 7 days</p><p class="for">Everything in Gacrux, for your first week.</p><ul><li>Starts when you join the Discord</li><li>No payment and no card</li></ul><a class="btn btn--tape" href="https://discord.gg/7yUz2rXumm" target="_blank" rel="noopener noreferrer">Join free</a></article>
+<article class="c"><h3>Gacrux</h3><p class="pr">KES 50 a semester</p><p class="for">For the past papers and notes.</p><ul><li>Every unit library: past papers, CATs, notes and tutorials</li><li>Homework help and study rooms</li><li>Crux: 15 AI actions and 2 downloads a day</li></ul><a class="btn btn--tape" href="https://discord.gg/7yUz2rXumm" target="_blank" rel="noopener noreferrer">Join and start free</a></article>
+<article class="c"><h3>Mimosa</h3><p class="pr">KES 500 a semester, or 350 from Gacrux</p><p class="for">For using Crux most days, and for building.</p><ul><li>Everything in Gacrux</li><li>Crux: 40 AI actions a day, unlimited downloads</li><li>Full project guides with Nairobi parts and prices</li><li>Members' channels, with worked solutions</li></ul><a class="btn btn--tape" href="https://discord.gg/7yUz2rXumm" target="_blank" rel="noopener noreferrer">Join Mimosa</a></article>
+<article class="c"><h3>Acrux</h3><p class="pr">KES 999 a semester, or 499 from Mimosa</p><p class="for">For the heaviest Crux users.</p><ul><li>Everything in Mimosa</li><li>Crux: 80 AI actions a day</li><li>The strongest models in the desktop app</li></ul><a class="btn btn--tape" href="https://discord.gg/7yUz2rXumm" target="_blank" rel="noopener noreferrer">Join Acrux</a></article>
+<div class="c all"><h3>Pick your star</h3><ul><li>Imai<b>Free for 7 days</b></li><li>Gacrux<b>KES 50</b></li><li>Mimosa<b>KES 500</b></li><li>Acrux<b>KES 999</b></li></ul><a class="btn btn--tape" href="/#/membership">Compare every plan</a></div></div>
+<nav class="jump" aria-label="The four plans"><button type="button">Imai</button><button type="button">Gacrux</button><button type="button">Mimosa</button><button type="button">Acrux</button><button type="button" class="pp" aria-pressed="false" aria-label="Pause the plans" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="a" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="b" d="M8 5v14l11-7z"/></svg></button><a href="#join">Skip</a></nav>
+<p class="cred">Photo: <a href="https://www.eso.org/public/images/2019_07_03_SouthernCross_SSpikes_Fin-CC/" target="_blank" rel="noopener noreferrer">ESO/P. Horálek</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, cropped</p></div></section>
 
 <section class="join" id="join" aria-labelledby="joinH">
   <div class="jwrap">
     <span class="eyebrow">Plans</span>
     <h2 id="joinH">How to pay</h2>
-    <p class="jnote">Upgrades last until your current semester ends. Add 10 files the Hub doesn't have in a semester and you get Mimosa free until it ends.</p>
+    <p class="jnote">Upgrades last until your current semester ends. Add 10 files the Hub doesn't have in a semester and you get Mimosa free until it ends. An AI action is one thing Crux does with AI: a worked solution, an explanation, an answer to a follow-up.</p>
     <ol class="line">
         <li><span class="n">1</span><h3>Join the Hub's Discord</h3><p>Your free trial starts as soon as you join.</p><a class="lbtn" href="https://discord.gg/7yUz2rXumm">Join the server</a></li>
         <li><span class="n">2</span><h3>Send the amount by M-Pesa</h3><p>Send Money to <b>0745947704</b>. The name shows as Peter Mwangi. KES 50 for Gacrux, KES 500 for Mimosa, KES 999 for Acrux, KES 350 to upgrade from Gacrux to Mimosa, or KES 499 to upgrade from Mimosa to Acrux.</p></li>
@@ -419,19 +401,14 @@
         <p class="eyebrow">Desktop app</p>
         <h2>Crux for Windows</h2>
         <p>The desktop app teaches a unit one step at a time, from your own notes and the Hub's past papers. It runs best on a laptop or desktop computer.</p>
-        <h3 class="mini">New in 0.9.0</h3>
-        <ul>
-          <li>Mechanics figures that Crux draws and then checks: free body diagrams, and beams with their shear force and bending moment diagrams. It also draws pulleys and shafts in torsion, and finds where a part breaks.</li>
-          <li>Code the tutor runs against test cases before it shows it to you.</li>
-          <li>Hub files that open more reliably.</li>
-        </ul>
+        <h3 class="mini">New in 0.10.0</h3><ul><li>Ask for a diagram in any session, practice included, and Crux draws it.</li><li>Electrical figures: circuits, phasors, the power triangle, waveforms and Bode plots.</li><li>When a session uses your files, Crux names the document and the page each step comes from.</li></ul>
         <a class="dl" href="https://github.com/kkkkenya/crux-desktop/releases/latest/download/Crux-Setup.exe" aria-describedby="dl-facts">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-          <span class="dl-txt"><b>Download Crux for Windows</b> <small>Version <span data-crux="version">0.9.0</span> · <span data-crux="size">205 MB</span></small></span>
+          <span class="dl-txt"><b>Download Crux for Windows</b> <small>Version <span data-crux="version">0.10.0</span> · <span data-crux="size">205 MB</span></small></span>
         </a>
         <dl class="facts" id="dl-facts">
-          <div><dt>Version</dt><dd data-crux="version">0.9.0</dd></div>
-          <div><dt>Released</dt><dd data-crux="date">29 Nov 2026</dd></div>
+          <div><dt>Version</dt><dd data-crux="version">0.10.0</dd></div>
+          <div><dt>Released</dt><dd data-crux="date">5 Dec 2026</dd></div>
           <div><dt>Size</dt><dd data-crux="size">205 MB</dd></div>
           <div><dt>Needs</dt><dd>Windows 10 or 11, 64-bit</dd></div>
         </dl>
@@ -463,22 +440,41 @@
 <section class="cta-end" aria-labelledby="endH">
   <h2 id="endH">Start with Crux</h2>
   <p>Use it in your browser now, or download the Windows app for your laptop.</p>
-  <div class="cta cta-bot" role="group" aria-label="Get Crux">
-  <a class="web" href="https://crux.engineeringhub.site/auth/login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><b>Use Crux in your browser</b><small>Any phone or laptop. Sign in with Discord.</small></span></a>
-  <a class="win" href="https://github.com/kkkkenya/crux-desktop/releases/latest/download/Crux-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span><b>Download for Windows</b><small>Windows 10 or 11 · <span data-crux="size">205 MB</span></small></span></a>
-</div>
-</section>
+  <div class="hero-cta"><a class="btn btn--primary" href="https://crux.engineeringhub.site/auth/login" style="background:#10b981;border-color:#030712;color:#030712">Open Crux</a><a class="btn" href="https://github.com/kkkkenya/crux-desktop/releases/latest/download/Crux-Setup.exe">Download for Windows</a></div></section>
 
-<footer class="sf">
-  <div class="fwrap">
-    <div class="foot-cols">
-        <div><span>Platform</span><a href="/">Home</a><a href="/crux/">Crux</a><a href="/units/">Browse Units</a><a href="/#/projects">Project Library</a><a href="/#/membership">Membership</a></div>
-        <div><span>Community</span><a href="https://discord.gg/7yUz2rXumm" target="_blank" rel="noopener noreferrer">Discord Server</a><a href="https://wa.me/254745947704" target="_blank" rel="noopener noreferrer">WhatsApp Support</a></div>
+</main><footer class="band band--tight" style="border-top:1px solid var(--line-3);padding:48px 0 36px;background:var(--paper-2);margin-top:64px">
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap">
+    <div style="max-width:340px">
+      <a class="brand" href="/#/" aria-label="Engineering Study Hub — home">
+        <span class="brand-mark" aria-hidden="true" style="background:transparent;border:0;overflow:hidden"><img src="/favicon.svg" alt="" width="38" height="38" style="display:block;width:100%;height:100%;max-width:none;max-height:none"></span>
+        <span class="brand-txt">
+          <strong>Engineering Hub</strong>
+          <small>Nairobi, Kenya</small>
+        </span>
+      </a>
+      <p class="dim" style="font-size:14px;margin-top:12px;line-height:1.5">Study runtime, past papers, and project build sheets for engineering students in Kenya.</p>
+    </div>
+    <div style="display:flex;gap:48px;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <span class="mono" style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)">Platform</span>
+        <a href="/crux/" style="font-size:13.5px;color:var(--muted);text-decoration:none">Crux</a>
+        <a href="/units/" style="font-size:13.5px;color:var(--muted);text-decoration:none">Browse Units</a>
+        <a href="/#/projects" style="font-size:13.5px;color:var(--muted);text-decoration:none">Project Library</a>
+        <a href="/#/starter-kit" style="font-size:13.5px;color:var(--muted);text-decoration:none">Starter Kits</a>
+        <a href="/#/membership" style="font-size:13.5px;color:var(--muted);text-decoration:none">Membership</a>
       </div>
-    <p class="credit">Sky photo: <a href="https://www.eso.org/public/images/2019_07_03_SouthernCross_SSpikes_Fin-CC/" target="_blank" rel="noopener noreferrer">ESO/P. Horálek</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, cropped</p>
-    <p class="fend">© 2024–2026 Engineering Study Hub. Built for engineers in Kenya.</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <span class="mono" style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)">Community</span>
+        <a href="https://discord.gg/7yUz2rXumm" target="_blank" rel="noopener noreferrer" style="font-size:13.5px;color:var(--muted);text-decoration:none">Discord Server</a>
+        <a href="https://wa.me/254745947704?text=Hi%2C%20I%20want%20to%20join%20the%20Engineering%20Hub" target="_blank" rel="noopener noreferrer" style="font-size:13.5px;color:var(--muted);text-decoration:none">WhatsApp Support</a>
+        <a href="mailto:gregorykimemiah@gmail.com" style="font-size:13.5px;color:var(--muted);text-decoration:none">gregorykimemiah@gmail.com</a>
+      </div>
+    </div>
   </div>
-</footer>
+  <div class="wrap" style="border-top:1px solid var(--line);margin-top:36px;padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-family:var(--f-mono);font-size:11px;color:var(--muted)">
+    <span>© 2024–2026 Engineering Study Hub. Built for engineers in Kenya.</span>
+  </div>
+<p class="wrap" style="margin-top:14px;font-size:12px;color:var(--muted)">Sky photo: <a href="https://www.eso.org/public/images/2019_07_03_SouthernCross_SSpikes_Fin-CC/">ESO/P. Horálek</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped</p></footer>
 
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
@@ -490,7 +486,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (!reduce) {
-    const lenis = new Lenis();
+    const lenis = window.__lenis = new Lenis();
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -558,7 +554,7 @@
     Object.assign(L, { W, H, cx: W / 2, cy: H * .40, base: W < 520 ? .78 : 1.05 });
     L.rings = RING.map(r => ({ rx: Math.min(W * r.rx, 540), ry: H * r.ry, sp: r.sp, a0: r.a0, up: r.up }));
 
-    L.wordY = H * .07 - H * .40; L.wordS = .26;
+    L.wordY = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hh")) + 14 + H * .045 - H * .40; L.wordS = .26;
 
   }
   layout();
@@ -616,8 +612,8 @@
     readBooks();
     // the shelf rises in as the files start to move, and holds still until they have all landed
     const so = ease(clamp((P.mix - .3) / .3, 0, 1));
-    shelfEl.style.opacity = so * P.intro; shelfEl.style.transform = `translateY(${(1 - so) * 40}px)`;
-    if (window.__shelf) window.__shelf.hold = P.mix < .995 ? 1 : 0;
+    shelfEl.style.opacity = so * P.intro * (1 - .86 * P.open); shelfEl.style.transform = `translateY(${(1 - so) * 40}px)`;
+    if (window.__shelf) window.__shelf.hold = P.mix < .995 || P.open > 0 ? 1 : 0;
     for (let i = 0; i < N; i++) {
       const o = orbit(i), sl = bookSlot(i);
       // dodge the pointer while orbiting
@@ -652,7 +648,7 @@
   const CAPS = [
     ['Your files are everywhere.', 'Papers, books and notes for every unit, all mixed up.'],
     ['Crux puts each one in its unit.', 'Every file goes into the book for that unit.'],
-    ['Your unit is most likely here.', '201 units, first year to fifth, each with its past papers, CATs and notes.'],
+    ['Your unit is most likely here.', '223 units, first year to fifth, each with its past papers, CATs and notes.'],
   ];
   const capBox = document.getElementById('caps');
   const caps = CAPS.map(([b, s]) => { const d = document.createElement('div'); d.className = 'cap'; d.innerHTML = (b ? `<b>${b}</b>` : '') + `<span${b ? '' : ' style="font-size:14.5px;color:#C3CBD2"'}>${s}</span>`; capBox.appendChild(d); return d; });
@@ -678,230 +674,11 @@
     tl.progress(1).pause(); P.intro = 1;
   } else {
     ScrollTrigger.create({
-      animation: tl, trigger: stage, start: 'top 58px', end: '+=300%', pin: true, scrub: .8, invalidateOnRefresh: true,
+      animation: tl, trigger: stage, start: 'top top', end: '+=400%', pin: true, scrub: .6, invalidateOnRefresh: true,
       onUpdate: self => gsap.set(prog, { scaleX: self.progress }),
     });
     gsap.to(P, { intro: 1, duration: 1.2, ease: 'power2.out', delay: .1 });
   }
-  // Swipe tour
-  (() => {
-    const S = [
-      { spots: [[40, 318, 370, 268, 'Drawn by Crux'], [44, 584, 352, 52, 'It checks its own numbers']],
-        img: '1-strength-beam', unit: 'Strength of Materials', c: '#1F9D7A', title: 'It draws the problem', text: 'Ask for practice and Crux writes a problem with its own diagram. Move the sliders and the numbers change with them.' },
-      { spots: [[62, 222, 362, 182, 'Your working'], [28, 436, 388, 40, 'The step that broke']],
-        img: '2-circuit-wrong-step', unit: 'Circuit Theory I', c: '#E8902B', title: 'It finds the step that went wrong', text: 'Send your working. Crux points to the first step that breaks and asks you to check it, without handing you the answer.' },
-      { spots: [[34, 226, 372, 294, 'A graph you can move'], [30, 534, 396, 84, 'Drag h toward zero']],
-        img: '3-calculus-explain', unit: 'Calculus I', c: '#7A5AF8', title: 'It explains the why', text: 'Ask why a rule works. You get the reasoning, plus a graph you can move to see it happen.' },
-      { spots: [[22, 112, 398, 166, 'A question from a real CAT'], [290, 118, 116, 70, 'Practise it']],
-        img: '4-physics-papers', unit: 'Physics for Engineers I', c: '#2B8FD6', title: 'Your past papers, one question at a time', text: 'Crux splits each paper into its questions and marks. Pick one and practise it.' },
-      { spots: [[24, 106, 394, 492, 'What the topic covers'], [34, 606, 374, 276, 'What to study, in order']],
-        img: '5-fluids-guide', unit: 'Fluid Mechanics I', c: '#14A3B8', title: 'A study guide for each topic', text: 'What the topic covers, how it is usually examined, and the order to study it in.' },
-      { spots: [[54, 202, 334, 452, 'First angle or third?'], [40, 664, 364, 134, 'Say the rule']],
-        img: '6-drawing-practice', unit: 'Engineering Drawing I', c: '#D9468A', title: 'Questions that test the rule', text: 'Practice that checks you know the idea, like which drawing is first angle and which is third.' },
-    ];
-    const rail = document.getElementById('rail'), dots = document.getElementById('dots');
-    const tTag = document.getElementById('tTag'), tTitle = document.getElementById('tTitle'), tText = document.getElementById('tText');
-    S.forEach((s, i) => {
-      const li = document.createElement('div');
-      li.className = 'slide'; li.setAttribute('role', 'group'); li.setAttribute('aria-roledescription', 'slide');
-      li.setAttribute('aria-label', `${i + 1} of ${S.length}: ${s.unit}, ${s.title}`);
-      li.innerHTML = `<div class="phone"><div class="screen"><img src="assets/real/${s.img}.webp" width="441" height="954" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async" alt="Crux on a phone, ${s.unit}: ${s.title.toLowerCase()}"><i class="glare" aria-hidden="true"></i><span class="spot" aria-hidden="true"><b></b></span></div></div>`;
-      rail.appendChild(li);
-      const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', `Show screen ${i + 1}, ${s.unit}`);
-      d.innerHTML = '<i></i>'; d.onclick = () => go(i); dots.appendChild(d);
-    });
-    const slides = [...rail.children];
-    const capEls = '.tcap > *';
-    let active = -1;
-    function setActive(i) {
-      if (i === active) return;
-      const prev = active; active = i;
-      [...dots.children].forEach((d, k) => d.setAttribute('aria-current', k === i));
-      document.getElementById('prev').disabled = i === 0;
-      document.getElementById('next').disabled = i === S.length - 1;
-      playScreen(i, prev);
-      const fill = () => { tTag.textContent = S[i].unit; tTag.style.setProperty('--c', S[i].c); tTitle.textContent = S[i].title; tText.textContent = S[i].text; };
-      gsap.killTweensOf(capEls);
-      if (reduce || prev < 0) { fill(); gsap.set(capEls, { autoAlpha: 1, y: 0 }); }
-      else gsap.timeline().to(capEls, { autoAlpha: 0, y: -8, duration: .16, stagger: .03 }).call(fill)
-        .fromTo(capEls, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: .3, stagger: .05 });
-    }
-    gsap.set(slides, { transformPerspective: 1100 });
-    // Each screen, when it reaches the middle: the screenshot settles in, light sweeps the glass, then a
-    // spotlight walks through the two parts that show the feature, each with a short label.
-    const screenTls = [];
-    const pct = (v, of) => (v / of * 100) + '%';
-    function spotVars(sp) {
-      const [x, y, w, h] = sp;
-      return { left: pct(x, 441), top: pct(y, 954), width: pct(w, 441), height: pct(h, 954) };
-    }
-    function setLabel(el, sp) { el.querySelector('b').textContent = sp[4]; el.classList.toggle('lbl-above', sp[1] > 600); el.classList.toggle('lbl-below', sp[1] <= 600); }
-    function playScreen(i, prev) {
-      if (prev >= 0 && screenTls[prev]) { screenTls[prev].kill(); const ps = slides[prev]; gsap.to(ps.querySelector('.spot'), { autoAlpha: 0, duration: .2 }); gsap.set(ps.querySelector('img'), { clearProps: 'transform,filter' }); }
-      const sl = slides[i], img = sl.querySelector('img'), spot = sl.querySelector('.spot'), glare = sl.querySelector('.glare'), sp = S[i].spots;
-      setLabel(spot, sp[0]); gsap.set(spot, spotVars(sp[0]));
-      if (reduce) { gsap.set(spot, { autoAlpha: 1 }); return; }
-      const t = gsap.timeline();
-      t.fromTo(img, { scale: 1.08, yPercent: 2.5, filter: 'brightness(.55)' }, { scale: 1, yPercent: 0, filter: 'brightness(1)', duration: .8, ease: 'power3.out' }, 0)
-       .fromTo(glare, { xPercent: -70, autoAlpha: 1 }, { xPercent: 70, autoAlpha: 1, duration: 1, ease: 'power2.inOut' }, .1)
-       .set(glare, { autoAlpha: 0 })
-       .fromTo(spot, { autoAlpha: 0, scale: 1.15 }, { autoAlpha: 1, scale: 1, duration: .45, ease: 'back.out(1.8)' }, .55)
-       .fromTo(spot.querySelector('b'), { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: .3 }, .8)
-       .to(spot.querySelector('b'), { autoAlpha: 0, duration: .15 }, 2.4)
-       .to(spot, { ...spotVars(sp[1]), duration: .55, ease: 'power3.inOut', onStart: () => {}, onComplete: () => setLabel(spot, sp[1]) }, 2.45)
-       .to(spot.querySelector('b'), { autoAlpha: 1, y: 0, duration: .3 }, 3.05)
-       .to(spot, { autoAlpha: 0, duration: .4 }, 4.6)
-       .to({}, { duration: .3 });
-      // the active dot fills with the animation, and the next screen comes when it ends
-      t.eventCallback('onUpdate', () => tour.style.setProperty('--p', t.progress()));
-      t.eventCallback('onComplete', () => { if (active === i) advance(); });
-      screenTls[i] = t;
-    }
-    // desktop: the middle phone leans toward the mouse
-    if (fine && !reduce) slides.forEach((sl, i) => {
-      const ph = sl.querySelector('.phone'), rx = gsap.quickTo(ph, 'rotationX', { duration: .5, ease: 'power3' }), ry = gsap.quickTo(ph, 'rotationY', { duration: .5, ease: 'power3' });
-      gsap.set(ph, { transformPerspective: 900 });
-      sl.addEventListener('pointermove', e => { if (i !== active) return; const b = ph.getBoundingClientRect(); rx(((e.clientY - b.top) / b.height - .5) * -10); ry(((e.clientX - b.left) / b.width - .5) * 12); });
-      sl.addEventListener('pointerleave', () => { rx(0); ry(0); });
-    });
-    const setters = slides.map(s => ({ sc: gsap.quickSetter(s, 'scale'), op: gsap.quickSetter(s, 'opacity'), ry: gsap.quickSetter(s, 'rotationY', 'deg'), z: gsap.quickSetter(s, 'zIndex') }));
-    function onScroll() {
-      const mid = rail.scrollLeft + rail.clientWidth / 2;
-      let best = 0, bestD = 1e9;
-      slides.forEach((s, i) => {
-        const c = s.offsetLeft + s.offsetWidth / 2, d = Math.abs(c - mid);
-        if (d < bestD) { bestD = d; best = i; }
-        const t = Math.min(d / (s.offsetWidth + 16), 1), side = c > mid ? 1 : -1;
-        // coverflow: phones turn toward the middle as they slide in
-        if (!reduce) { setters[i].sc(1 - t * .12); setters[i].op(1 - t * .5); setters[i].ry(-side * t * 34); setters[i].z(10 - Math.round(t * 5)); }
-      });
-      setActive(best);
-    }
-    let raf = 0;
-    rail.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(onScroll); }, { passive: true });
-    addEventListener('resize', onScroll);
-    function go(i) {
-      const s = slides[i];
-      rail.scrollTo({ left: s.offsetLeft + s.offsetWidth / 2 - rail.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
-    }
-    document.getElementById('prev').onclick = () => go(Math.max(0, active - 1));
-    document.getElementById('next').onclick = () => go(Math.min(S.length - 1, active + 1));
-    rail.addEventListener('keydown', e => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(Math.min(S.length - 1, active + 1)); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(Math.max(0, active - 1)); }
-    });
-    // Auto-advance: each screen moves on when its own animation ends (see playScreen), while the tour is on
-    // screen. A touch, drag, click or key holds it for 6 s; the button stops it. Off under reduced motion.
-    const tour = document.getElementById('tour'), playBtn = document.getElementById('play');
-    let inView = false, stopped = reduce, holdUntil = 0, waiting = false, waitCall = null;
-    function advance() {
-      if (waitCall) { waitCall.kill(); waitCall = null; }
-      waiting = false;
-      if (stopped || !inView) { waiting = true; return; }
-      const wait = (holdUntil - performance.now()) / 1000;
-      if (wait > 0) { waitCall = gsap.delayedCall(wait, advance); return; }
-      go((active + 1) % S.length);
-    }
-    function hold() { holdUntil = performance.now() + 6000; }
-    if (!reduce) {
-      tour.classList.add('auto'); playBtn.hidden = false;
-      ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(ev => rail.addEventListener(ev, hold, { passive: true }));
-      [document.getElementById('prev'), document.getElementById('next'), dots].forEach(el => el.addEventListener('click', hold));
-      playBtn.onclick = () => {
-        stopped = !stopped; playBtn.setAttribute('aria-pressed', stopped);
-        playBtn.setAttribute('aria-label', stopped ? 'Play the slideshow' : 'Pause the slideshow');
-        tour.classList.toggle('auto', !stopped); holdUntil = 0;
-        if (!stopped && waiting) advance();
-      };
-      new IntersectionObserver(([e]) => {
-        const was = inView; inView = e.intersectionRatio > .4;
-        // coming back into view: play the current screen again from the start, then move on
-        if (inView && !was && active >= 0 && screenTls[active]) screenTls[active].restart();
-      }, { threshold: [0, .4, 1] }).observe(rail);
-    }
-    onScroll();
-    if (!reduce) gsap.from(slides, { autoAlpha: 0, x: 70, duration: .8, stagger: .08, ease: 'power3.out', onComplete: onScroll,
-      scrollTrigger: { trigger: rail, start: 'top 80%', once: true } });
-  })();
-
-  // Plans: pinned and scrubbed. The cross draws itself and the stars light faintest to brightest, then the sky
-  // dims and each plan card flies out of its own star into a row you can compare. Hovering a card lights its star.
-  (() => {
-    const pstage = document.getElementById('pstage'), skybox = document.getElementById('skybox');
-    const stars = [...pstage.querySelectorAll('.pstar')], cards = [...pstage.querySelectorAll('.pcard')];
-    const g = stars.map(s => s.querySelector('.g')), r = stars.map(s => s.querySelector('.r')), n = stars.map(s => s.querySelector('.n'));
-    const lines = pstage.querySelectorAll('.plines line'), spikes = pstage.querySelector('.sp');
-    const pcards = document.getElementById('pcards');
-    cards.forEach((c, i) => {
-      c.addEventListener('pointerenter', () => gsap.to(stars[i], { scale: 1.6, duration: .35, ease: 'back.out(2)' }));
-      c.addEventListener('pointerleave', () => gsap.to(stars[i], { scale: 1, duration: .4 }));
-      c.addEventListener('focusin', () => gsap.to(stars[i], { scale: 1.6, duration: .35 }));
-      c.addEventListener('focusout', () => gsap.to(stars[i], { scale: 1, duration: .4 }));
-    });
-    // Where star i sits on screen with the sky at rest, and how far card i must travel to start on it
-    const fx = s => parseFloat(s.style.getPropertyValue('--fx')), fy = s => parseFloat(s.style.getPropertyValue('--fy'));
-    function offset(i, axis) {
-      const sx = skybox.offsetLeft + fx(stars[i]) * skybox.offsetWidth, sy = skybox.offsetTop + fy(stars[i]) * skybox.offsetHeight;
-      const c = cards[i], cx = pcards.offsetLeft + c.offsetLeft - pcards.scrollLeft + c.offsetWidth / 2, cy = pcards.offsetTop + c.offsetTop + c.offsetHeight / 2;
-      // on wide screens .pcards is centred with translateX(-50%), which offsetLeft does not include
-      const shift = getComputedStyle(pcards).display === 'grid' ? -pcards.offsetWidth / 2 : 0;
-      return axis === 'x' ? sx - (cx + shift) : sy - cy;
-    }
-    const pt = gsap.timeline({ defaults: { ease: 'power2.out' } });
-    pt.fromTo(skybox, { scale: 1.3, autoAlpha: .35 }, { scale: 1, autoAlpha: 1, duration: 1.1, ease: 'power1.inOut' }, 0)
-      .fromTo(lines, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .45, stagger: .2, ease: 'power1.inOut' }, .15);
-    stars.forEach((s, i) => {
-      const t = .25 + i * .2, big = i === 3;
-      pt.fromTo(g[i], { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .22, ease: 'back.out(2.2)' }, t)
-        .fromTo(r[i], { scale: .3, autoAlpha: .9 }, { scale: big ? 4.5 : 3, autoAlpha: 0, duration: .3 }, t + .05)
-        .fromTo(n[i], { autoAlpha: 0, x: i === 2 ? 8 : -8 }, { autoAlpha: 1, x: 0, duration: .2 }, t + .08);
-      if (big) pt.fromTo(spikes, { autoAlpha: 0, scale: .3, rotation: -20 }, { autoAlpha: .95, scale: 1, rotation: 0, duration: .35, ease: 'power3.out' }, t + .05);
-    });
-    // the turn: sky dims and drifts up, the intro line steps aside, cards leave their stars
-    pt.to('#plansP', { autoAlpha: 0, y: -10, duration: .2 }, 1.2)
-      .to(skybox, { y: () => -pstage.clientHeight * .14, scale: .86, duration: .7, ease: 'power2.inOut' }, 1.2)
-      .to('#pshade', { autoAlpha: 1, duration: .5 }, 1.25)
-      .to(n, { autoAlpha: 0, duration: .2 }, 1.25);
-    cards.forEach((c, i) => {
-      const t = 1.3 + i * .1;
-      pt.to(g[i], { scale: 1.8, duration: .1, yoyo: true, repeat: 1 }, t - .05)
-        .fromTo(c, { x: () => offset(i, 'x'), y: () => offset(i, 'y'), scale: .12, autoAlpha: 0, rotation: (i - 1.5) * 6 },
-          { x: 0, y: 0, scale: 1, autoAlpha: 1, rotation: 0, duration: .55, ease: 'power3.out' }, t);
-    });
-    pt.to('#pchips', { autoAlpha: 1, duration: .25 }, 1.75);
-    pt.to({}, { duration: .35 });
-
-    // Phones: one card at a time. The chips and the star of the card in the middle show which plan you're on.
-    const chips = [...document.querySelectorAll('#pchips button')];
-    let cur = -1;
-    function track() {
-      if (getComputedStyle(pcards).display === 'grid') return;
-      const mid = pcards.scrollLeft + pcards.clientWidth / 2;
-      let best = 0, bd = 1e9;
-      cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
-      if (best !== cur) { cur = best; chips.forEach((b, i) => b.setAttribute('aria-current', i === best)); }
-      const want = pt.progress() > .9 ? best : -1;
-      if (want !== lit) { lit = want; stars.forEach((s, i) => gsap.to(s, { scale: i === want ? 1.7 : 1, duration: .35, ease: i === want ? 'back.out(2)' : 'power2.out' })); }
-    }
-    let lit = -1;
-    let traf = 0;
-    pcards.addEventListener('scroll', () => { cancelAnimationFrame(traf); traf = requestAnimationFrame(track); }, { passive: true });
-    chips.forEach((b, i) => b.onclick = () => pcards.scrollTo({ left: cards[i].offsetLeft + cards[i].offsetWidth / 2 - pcards.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' }));
-    // start the row on Imai (snapping can otherwise pick a later card while they are still hidden)
-    const toStart = () => { pcards.scrollLeft = 0; cur = -1; track(); };
-    // no snapping while the cards are in flight: their far-off transforms make the browser snap to the wrong card
-    let settled = null;
-    pt.eventCallback('onUpdate', () => {
-      const now = pt.progress() > .97;
-      if (now !== settled) { settled = now; if (!now) toStart(); pcards.style.scrollSnapType = now ? '' : 'none'; if (now) requestAnimationFrame(toStart); }
-      track();
-    });
-    ScrollTrigger.addEventListener('refresh', toStart);
-    toStart();
-    if (reduce) { pt.progress(1).pause(); }
-    else ScrollTrigger.create({ animation: pt, trigger: pstage, start: 'top 58px', end: '+=200%', pin: true, scrub: .8, invalidateOnRefresh: true });
-    window.__plans = pt;
-  })();
 
   window.__crux = { tl, P, L, ptr, B };
 })();
@@ -982,5 +759,21 @@
   });
 })();
 </script>
-</body>
-</html>
+<script>
+  (function () {
+    var b = document.getElementById('themeBtn'), root = document.documentElement, h = document.querySelector('.hdr');
+    var sync = function () {
+      var d = root.getAttribute('data-theme') === 'dark';
+      b.setAttribute('aria-pressed', d); b.setAttribute('aria-label', d ? 'Light mode' : 'Dark mode');
+      document.querySelectorAll('.dark-shot').forEach(function (s) { s.media = d ? 'all' : 'not all'; });
+    };
+    b.addEventListener('click', function () {
+      var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', t);
+      try { localStorage.setItem('esh-theme', t); } catch (e) {}
+      sync();
+    });
+    var s = function () { h.classList.toggle('is-scrolled', scrollY > 6); };
+    addEventListener('scroll', s, { passive: true }); s(); sync();
+  })();
+</script><script>(function(){var h=document.querySelector('.hdr'),d=[].slice.call(document.querySelectorAll('[data-dark]')),q=0;function f(){q=0;h.classList.toggle('on-dark',d.some(function(e){var r=e.getBoundingClientRect(),n=e.matches('.xs.live')&&e.nextElementSibling;return r.height&&r.top<40&&(n?n.getBoundingClientRect().top:r.bottom)>40}))}function s(){if(!q)q=requestAnimationFrame(f)}addEventListener('scroll',s,{passive:true});addEventListener('resize',s);f()})()</script><script src="/assets/crux.v1.js"></script></body></html>

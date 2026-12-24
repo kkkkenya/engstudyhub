@@ -1,0 +1,19 @@
+/* Colours for the whole site. Taken from the workshop photos: cutting-mat green, tape yellow, plain white.
+   Type and spacing are the original's and are not touched here. */
+body::before{display:none!important}
+::selection{background:var(--tape);color:#0B1511}
+.btn--primary,.hjoin{background:var(--acc)!important;border-color:var(--acc)!important;color:var(--on-acc)!important}
+.band--blue{background:var(--mat)!important}
+.card[style*="box-shadow:5px"],.plan-m--hi{box-shadow:none!important;border-color:var(--blue)!important}
+.btn,.hjoin{transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .16s}.btn:active,.hjoin:active{transform:scale(.97)}
+@media(hover:hover){.btn--primary:hover,.hjoin:hover{background:var(--acc-d)!important}}
+/* no slide-in on every block */
+.sec-head,.setup>h2,.feature .text,.card,.metric,.step,.plan-m,.cta,.line li,body>.wrap>h2,main>.wrap>h2{animation:none!important}
+/* the header while it sits on a dark section */
+.hdr.on-dark{--h-fg:#fff;--h-bg:var(--mat);--h-mute:var(--on);--h-line:rgba(255,255,255,.2);--h-track:rgba(255,255,255,.1);--g-bg:rgba(var(--mat-rgb),.84);--g-solid:rgba(var(--mat-rgb),.94);--g-bd:rgba(255,255,255,.16);--g-rim:rgba(255,255,255,.2);--g-low:rgba(255,255,255,.04);--g-track:rgba(255,255,255,.08);--g-halo:transparent}
+.hdr.on-dark .hjoin{background:#fff!important;color:#0B1511!important}
+.hdr:not(.is-scrolled){background:transparent;border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hdr:not(.on-dark){--g-bg:rgba(255,255,255,.8)}:root[data-theme=dark] .hdr:not(.on-dark){--g-bg:color-mix(in srgb,var(--night) 82%,transparent)}
+footer.band{margin-top:0!important;background:var(--paper)!important;border-color:var(--line)!important}
+.btn--tape{background:var(--tape);border-color:var(--tape);color:#0B1511}.btn--line{background:transparent;border-color:rgba(255,255,255,.5);color:#fff;box-shadow:none}
+@media(hover:hover){.btn--tape:hover{background:#FFD21F}.btn--line:hover{background:rgba(255,255,255,.12)}}
