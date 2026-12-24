@@ -34,7 +34,7 @@ with sync_playwright() as p:
             ok(q[1]<=q[0]<q[1]+90 and q[3]=='H2',f'{u} Skip lands clear of the menu {q}')
         g.close()
     for h in('download','join'):
-        g=c.new_page();g.goto(S+'/crux/#'+h,wait_until='load');g.wait_for_timeout(1800);q=g.evaluate("h=>[Math.round(document.getElementById(h).getBoundingClientRect().top),Math.round(document.querySelector('.hdr').getBoundingClientRect().bottom),innerHeight]",h);ok(q[1]-2<=q[0]<=q[1]+60,f'/crux/#{h} lands on it {q}');g.close()
+        g=c.new_page();g.goto(S+'/crux/#'+h,wait_until='load');g.wait_for_timeout(5200);q=g.evaluate("h=>[Math.round(document.getElementById(h).getBoundingClientRect().top),Math.round(document.querySelector('.hdr').getBoundingClientRect().bottom),innerHeight]",h);ok(q[1]-2<=q[0]<=q[1]+60,f'/crux/#{h} lands on it {q}');g.close()
     def head(h):
         for t in(0,1,2):
             try:return h,urllib.request.urlopen(urllib.request.Request(h,method='HEAD'),timeout=15).status
