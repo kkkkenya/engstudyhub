@@ -33,9 +33,11 @@ with sync_playwright() as p:
             q=J("()=>{var h=document.querySelector('.xs').nextElementSibling.querySelector('h2').getBoundingClientRect(),m=document.querySelector('.hdr').getBoundingClientRect();return[Math.round(h.top),Math.round(m.bottom),innerHeight,document.activeElement.tagName]}")
             ok(q[1]<=q[0]<q[1]+90 and q[3]=='H2',f'{u} Skip lands clear of the menu {q}')
         g.close()
-    miss=[]
-    for h in sorted(links):
-        try:
-            r=urllib.request.urlopen(urllib.request.Request(h,method='HEAD'),timeout=15);ok(r.status==200,h)
-        except Exception as e:ok(False,f'link {h} {e}')
+    def head(h):
+        for t in(0,1,2):
+            try:return h,urllib.request.urlopen(urllib.request.Request(h,method='HEAD'),timeout=15).status
+            except Exception as x:r=str(x)
+        return h,r
+    from concurrent.futures import ThreadPoolExecutor
+    for h,r in ThreadPoolExecutor(8).map(head,sorted(links)):ok(r==200,f'link {h} {r}')
     print(E,D,f'{n-bad}/{n}',len(links),'links');sys.stdout.flush();os._exit(bad>0)
