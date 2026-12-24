@@ -1,4 +1,4 @@
-"""python new/ship.py : turns the three pages built here into the live site in public/redesign. Bump V whenever a CSS or JS file changes."""
+"""python new/ship.py : turns the three pages built here into the live site in public/redesign. Bump V whenever a CSS or JS file changes (MV for menu.css and menu.js)."""
 import re,shutil
 from pathlib import Path
 V='v1';M=Path(__file__).resolve().parent;D=M.parent;P=D.parent/'public'/'redesign';A=P/'assets';S='https://www.engineeringhub.site'
@@ -21,9 +21,17 @@ def join(s,tag,name):
         return f'<link rel="stylesheet" href="{x}">' if tag=='css' else f'<script src="{x}"{" defer" if " defer" in m[0] else ""}></script>'
     return re.sub(pat,r,s)
 def page(f,name,out,edit):
-    s=(D/f).read_text('utf8');s=join(join(s,'css',name),'js',name);s=edit(fix(s))
+    s=(D/f).read_text('utf8');s=join(join(s,'css',name),'js',name);s=menu(edit(fix(s)))
     left=re.findall(r'(?:/new[/.-]|/match/|/five/|localhost)[^"\' )]*',s);assert not left,(f,left[:5]);assert 'noindex' not in s,f
     out.write_text(s,'utf8',newline='\n');print(out.relative_to(P),len(s)//1024,'KB')
+MV='v1'
+for x in('css','js'):bundle(f'menu.{MV}.{x}',[M/f'menu.{x}'])
+MENU='<div class="hbuild"><button type="button" aria-expanded="false" aria-controls="hmenu">Build<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="hmenu" id="hmenu"><a href="/#/projects">Project library<small>Twelve engineering projects</small></a><a href="/#/starter-kit">Starter Kit<small>See the kits in 3D</small></a></div></div>'
+def menu(s):
+    """puts the Build menu before Membership, on any page with the site header. Safe to run again"""
+    s=re.sub(r'<div class="hbuild">.*?</div></div>\n\s*|<link rel="stylesheet" href="/assets/menu\.[^>]*>|<script src="/assets/menu\.[^>]*></script>','',s,flags=re.S)
+    s,n=re.subn(r'(<nav class="hnav".*?)(<a [^>]*>Membership</a>)',lambda m:m[1]+MENU+'\n      '+m[2],s,count=1,flags=re.S);assert n==1
+    return swap(s,'</head>',f'<link rel="stylesheet" href="/assets/menu.{MV}.css"></head>').replace('</body>',f'<script src="/assets/menu.{MV}.js" defer></script></body>',1)
 def swap(s,a,b):assert s.count(a)==1,(s.count(a),a[:80]);return s.replace(a,b)
 bundle(f'kit-flat.{V}.js',[M/'kit-flat.js'])
 DESC='Past papers, CATs and notes for Kenyatta University engineering units, Crux to work through them with you, and projects you can build on a student budget.'
@@ -44,3 +52,6 @@ page('new.html','hub',P/'index.html',home);page('new-units.html','units',P/'unit
 m=P/'sitemap.xml';s=m.read_text('utf8')
 for u in('/','/crux/','/units/'):s,n=re.subn(rf'(<loc>{re.escape(S+u)}</loc><lastmod>)[^<]*',r'\g<1>2026-12-24',s);assert n==1,u
 m.write_text(s,'utf8',newline='\n')
+k=0
+for f in sorted((P/'units').glob('*/index.html')):f.write_text(menu(f.read_text('utf8')),'utf8',newline='\n');k+=1
+print(k,'unit pages have the menu')

@@ -123,7 +123,7 @@ header.hdr{padding:env(safe-area-inset-top,0px) 0 0}.hdr .wrap{max-width:1180px;
 }}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All units","item":"https://www.engineeringhub.site/units/"},{"@type":"ListItem","position":2,"name":"ECV 300 Engineering Geology","item":"https://www.engineeringhub.site/units/ecv-300-engineering-geology/"}]}</script>
-</head>
+<link rel="stylesheet" href="/assets/menu.v1.css"></head>
 <body>
 <header class="hdr">
   <div class="wrap">
@@ -135,6 +135,7 @@ header.hdr{padding:env(safe-area-inset-top,0px) 0 0}.hdr .wrap{max-width:1180px;
       <a href="/">Home</a>
       <a href="/crux/"><span class="spark" aria-hidden="true"></span>Crux</a>
       <a href="/units/" aria-current="page">Units</a>
+      <div class="hbuild"><button type="button" aria-expanded="false" aria-controls="hmenu">Build<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="hmenu" id="hmenu"><a href="/#/projects">Project library<small>Twelve engineering projects</small></a><a href="/#/starter-kit">Starter Kit<small>See the kits in 3D</small></a></div></div>
       <a href="/#/membership">Membership</a>
     </nav>
     <div class="hacts">
@@ -181,5 +182,5 @@ header.hdr{padding:env(safe-area-inset-top,0px) 0 0}.hdr .wrap{max-width:1180px;
     addEventListener('scroll', s, { passive: true }); s(); sync();
   })();
 </script>
-</body>
+<script src="/assets/menu.v1.js" defer></script></body>
 </html>

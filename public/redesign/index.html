@@ -960,7 +960,7 @@ h1,h2,h3,h4,.h1,.h2,.h3,.lede,p,li,.spec-v,td,th,.part-row b{overflow-wrap:anywh
 }}
 </style>
 <script>/* Study Desk is now Crux: old #/download and #/desk links go to its page */if(/^#\/(download|desk)/.test(location.hash))location.replace("/crux/");</script>
-<link rel="preload" href="/assets/fonts/manrope-800.v1.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/manrope-400.v1.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/hub.v1.css"></head>
+<link rel="preload" href="/assets/fonts/manrope-800.v1.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/manrope-400.v1.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/hub.v1.css"><link rel="stylesheet" href="/assets/menu.v1.css"></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -975,6 +975,7 @@ h1,h2,h3,h4,.h1,.h2,.h3,.lede,p,li,.spec-v,td,th,.part-row b{overflow-wrap:anywh
       <a href="#/" data-nav="/" aria-current="page">Home</a>
       <a href="/crux/"><span class="spark" aria-hidden="true"></span>Crux</a>
       <a href="/units/">Units</a>
+      <div class="hbuild"><button type="button" aria-expanded="false" aria-controls="hmenu">Build<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="hmenu" id="hmenu"><a href="/#/projects">Project library<small>Twelve engineering projects</small></a><a href="/#/starter-kit">Starter Kit<small>See the kits in 3D</small></a></div></div>
       <a href="#/membership" data-nav="/membership">Membership</a>
     </nav>
     <div class="hacts">
@@ -988,7 +989,7 @@ h1,h2,h3,h4,.h1,.h2,.h3,.lede,p,li,.spec-v,td,th,.part-row b{overflow-wrap:anywh
 <!-- ==================== PAGE: HOME ==================== -->
 <div class="page" data-page="/">
 <section class="top" data-dark><div class="wrap"><div class="g row1"><div><h1 class="h1">Study smarter.<br><em>Build reality.</em></h1></div>
-<div><p class="lede">Past papers, CATs and notes for your units. Crux to work through them with you. Projects you can build on a student budget.</p><div class="acts"><a class="btn btn--tape" href="/crux/">Open Crux</a><a class="btn btn--line" href="/units/">Find my units</a></div><p class="fine">Free for 7 days, then from KES 50 a semester by M-Pesa.</p></div></div>
+<div><p class="lede">Past papers, CATs and notes for your units. Crux to work through them with you. Projects you can build on a student budget.</p><div class="acts"><a class="btn btn--tape" href="/crux/">Open Crux</a><a class="btn btn--line" href="/units/">Find my units</a><a class="btn btn--line" href="#/projects">Build a project</a></div><p class="fine">Free for 7 days, then from KES 50 a semester by M-Pesa.</p></div></div>
 <figure class="shot"><img src="/images/hub/hub-workshop-960.webp" srcset="/images/hub/hub-workshop-480.webp 480w, /images/hub/hub-workshop-960.webp 960w, /images/hub/hub-workshop-1440.webp 1440w, /images/hub/hub-workshop-1920.webp 1920w" sizes="(min-width:1280px) 1240px, 100vw" width="960" height="719" fetchpriority="high" decoding="async" alt="A workbench at Cezeri Lab Nairobi, with tools hung on a blue pegboard"></figure></div></section>
 <section class="band" id="community"><div class="wrap"><h2 class="h2">Join free.<br><em>Use everything for 7 days.</em></h2>
 <div class="week"><div class="bar" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></div><div class="when"><div><h3>Your first week, free</h3><p>Join the Discord, pick your course and year, and every unit library opens. No card.</p></div><div><h3>The rest of the semester, KES 50</h3><p>Pay if it helped you. If it didn't, stop there and you owe nothing.</p></div></div></div>
@@ -1860,5 +1861,5 @@ h1,h2,h3,h4,.h1,.h2,.h3,.lede,p,li,.spec-v,td,th,.part-row b{overflow-wrap:anywh
   route();
 })();
 </script>
-<script src="/assets/hub.v1.js" defer></script></body>
+<script src="/assets/hub.v1.js" defer></script><script src="/assets/menu.v1.js" defer></script></body>
 </html>
