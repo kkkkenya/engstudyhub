@@ -1,5 +1,6 @@
-"""python new/check-live.py <webkit|chromium> <phone|laptop> [site] : the built site as a visitor gets it. Files load, no errors, links go somewhere, the Build menu works, plans show, Skip lands. PART=1 or PART=2 runs half, so it can be split"""
+"""python new/check-live.py <webkit|chromium> <phone|laptop> [site] : the built site as a visitor gets it. Files load, no errors, links go somewhere, the Build menu works, plans show, Skip lands. PART=1, 2, 3 or 4 runs that part (3 and 4 are the project, kit, club and notes pages)"""
 import sys,os,re,urllib.request
+from pathlib import Path
 from urllib.parse import urljoin
 from playwright.sync_api import sync_playwright
 E,D=sys.argv[1:3];S=(sys.argv[3] if len(sys.argv)>3 else 'http://127.0.0.1:4191');bad=0;n=0
@@ -10,8 +11,8 @@ links=set()
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-angle=d3d11','--enable-gpu']) if E=='chromium' else p.webkit.launch()
     ph=D=='phone';c=b.new_context(viewport={'width':390,'height':844} if ph else {'width':1366,'height':768},has_touch=ph);c.set_default_timeout(20000)
-    PT=os.environ.get('PART','12');PG=('/','/#/projects','/#/membership','/#/starter-kit','/units/','/crux/','/units/emm-407-heat-transfer/','/404.html')
-    for u in(PG[:4] if '1' in PT else ())+(PG[4:] if '2' in PT else ()):
+    PT=os.environ.get('PART','1234');PG=('/','/#/projects','/#/membership','/#/starter-kit','/units/','/crux/','/units/emm-407-heat-transfer/','/404.html');NEW=['/projects/','/starter-kit/','/engineering-club-kenya/','/engineering-notes-kenya/']+['/projects/'+f.parent.name+'/' for f in sorted((Path(__file__).resolve().parents[2]/'public/redesign/projects').glob('*/index.html'))]
+    for u in(PG[:4] if '1' in PT else ())+(PG[4:] if '2' in PT else ())+tuple(NEW[:8] if '3' in PT else ())+tuple(NEW[8:] if '4' in PT else ()):
         g=c.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)));g.on('requestfailed',lambda r:er.append(f'failed {r.url}') if S in r.url else None);g.on('response',lambda r:er.append(f'{r.status} {r.url}') if r.status>=400 else None)
         g.goto(S+u,wait_until='load');g.wait_for_timeout(900);J=g.evaluate
         ok(not er,f'{u} errors {er[:3]}');ok(J("document.documentElement.scrollWidth<=innerWidth"),u+' sideways scroll')
@@ -28,11 +29,12 @@ with sync_playwright() as p:
             ok(X(),u+' Build starts closed');(B.tap if ph else B.click)();ok(soon(lambda:J(M)),u+' Build opens with both links in reach')
             g.keyboard.press('Escape');ok(soon(X) and J("document.activeElement.textContent")=='Build',u+' Escape closes Build')
             g.keyboard.press('Enter');ok(soon(lambda:J(M)),u+' Enter opens Build');g.mouse.click(5,(844 if ph else 768)-5) if not ph else g.touchscreen.tap(5,839);ok(soon(X),u+' a tap elsewhere closes Build')
-            ok((B.get_attribute('aria-current')=='true')==(u in('/#/projects','/#/starter-kit')),u+' Build marked as current')
+            ok((B.get_attribute('aria-current')=='true')==(u in('/#/projects','/#/starter-kit') or u.startswith(('/projects/','/starter-kit/'))),u+' Build marked as current')
             for w in((360,320) if ph else (821,901)):
                 g.set_viewport_size({'width':w,'height':780});g.wait_for_timeout(900 if u=='/crux/' else 150);ok(J("()=>{var r=[...document.querySelectorAll('.hnav>a,.hbuild>button')].filter(e=>e.offsetWidth).map(e=>e.getBoundingClientRect());return document.documentElement.scrollWidth<=innerWidth&&r.every((q,i)=>q.left>=0&&q.right<=innerWidth&&(!i||q.left>=r[i-1].right-1))&&[...document.querySelectorAll('.hnav>a,.hbuild>button')].every(e=>e.scrollWidth<=e.clientWidth+1)}"),f'{u} menu fits at {w}')
             g.set_viewport_size({'width':390,'height':844} if ph else {'width':1366,'height':768});g.wait_for_timeout(150)
-        if u in('/','/units/','/crux/'):
+        if u in NEW:ok(J("document.querySelectorAll('h1').length==1&&[...document.querySelectorAll('script[type=\"application/ld+json\"]')].every(x=>JSON.parse(x.textContent))&&document.querySelector('.crumbs').getBoundingClientRect().top>=document.querySelector('.hdr').getBoundingClientRect().bottom-2"),u+' one h1, breadcrumb clear of the header')
+        if u in('/','/units/','/crux/') or u in NEW:
             ok(J("document.querySelector('link[rel=canonical]')?.href")=='https://www.engineeringhub.site'+u,u+' canonical');ok(J("document.querySelectorAll('meta[name=description]').length")==1,u+' description')
             ok('Manrope' in J("getComputedStyle(document.querySelector('h1')).fontFamily") and J("document.fonts.check('800 20px Manrope')"),u+' font')
         for h in J("[...document.querySelectorAll('a[href],img[src],source[src]')].flatMap(e=>[e.href,e.src,...(e.srcset||'').split(',').map(x=>x.trim().split(' ')[0]).filter(Boolean).map(x=>new URL(x,document.baseURI).href)]).filter(Boolean)"):
@@ -52,10 +54,11 @@ with sync_playwright() as p:
     for h in('download','join') if '2' in PT else():
         g=c.new_page();g.goto(S+'/crux/#'+h,wait_until='load');g.wait_for_timeout(5200);q=g.evaluate("h=>[Math.round(document.getElementById(h).getBoundingClientRect().top),Math.round(document.querySelector('.hdr').getBoundingClientRect().bottom),innerHeight]",h);ok(q[1]-2<=q[0]<=q[1]+60,f'/crux/#{h} lands on it {q}');g.close()
     # choosing from the menu, from a unit page
-    g=c.new_page();g.goto(S+'/units/emm-407-heat-transfer/',wait_until='load')
-    for t,h in(('Project library','projects'),('Starter Kit','starter-kit')):
+    if '2' in PT:
+     g=c.new_page();g.goto(S+'/units/emm-407-heat-transfer/',wait_until='load')
+     for t,h in(('Project library','projects'),('Starter Kit','starter-kit')):
         g.locator('.hbuild>button').click();g.locator('.hmenu a',has_text=t).click();g.wait_for_timeout(1500);ok(g.evaluate("location.pathname+location.hash")=='/#/'+h and g.evaluate("h=>!document.querySelector(`[data-page='/${h}']`).hidden",h) and g.locator('.hbuild>button').get_attribute('aria-current')=='true',f'menu goes to {t}')
-    g.close()
+     g.close()
     def head(h):
         for t in(0,1,2):
             try:return h,urllib.request.urlopen(urllib.request.Request(h,method='HEAD'),timeout=15).status

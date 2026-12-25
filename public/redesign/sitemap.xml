@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.engineeringhub.site/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://www.engineeringhub.site/crux/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://www.engineeringhub.site/units/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.engineeringhub.site/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.engineeringhub.site/crux/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.engineeringhub.site/units/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://www.engineeringhub.site/units/ear-200-engineering-mechanics-i/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://www.engineeringhub.site/units/ear-201-aerospace-engineering-drawing-and-design-cad/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://www.engineeringhub.site/units/ear-202-fluid-mechanics-i/</loc><lastmod>2026-10-01</lastmod></url>
@@ -204,4 +204,20 @@
   <url><loc>https://www.engineeringhub.site/units/ebm-504-biosensors/</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://www.engineeringhub.site/units/ebm-505-medical-physiology-and-anatomy-for-biomedical-engineers-ii/</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://www.engineeringhub.site/units/ebm-506-biomechanics-ii/</loc><lastmod>2026-11-05</lastmod></url>
+  <url><loc>https://www.engineeringhub.site/projects/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.engineeringhub.site/projects/pipe-flow-pressure-drop/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.engineeringhub.site/projects/truss-bridge-load-test/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.engineeringhub.site/projects/arduino-smart-irrigation/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.engineeringhub.site/projects/double-pipe-heat-exchanger/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.engineeringhub.site/projects/arduino-traffic-light/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.engineeringhub.site/projects/water-quality-monitor/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.engineeringhub.site/projects/stirling-engine-tin-cans/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.engineeringhub.site/projects/step-down-transformer/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.engineeringhub.site/projects/wind-tunnel-aerofoil/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.engineeringhub.site/projects/concrete-mix-design/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.engineeringhub.site/projects/arduino-ecg-ad8232/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.engineeringhub.site/projects/drip-irrigation-schedule/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.engineeringhub.site/starter-kit/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.engineeringhub.site/engineering-club-kenya/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.engineeringhub.site/engineering-notes-kenya/</loc><lastmod>2026-12-25</lastmod></url>
 </urlset>
